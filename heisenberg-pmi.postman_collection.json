@@ -1,0 +1,1776 @@
+{
+  "info": {
+    "_postman_id": "heisenberg-pmi-1777926290014",
+    "name": "Heisenberg Prediction Market Intelligence API",
+    "description": "All working endpoints exposed by the Heisenberg PMI parameterized retrieval gateway. Every request POSTs to the same `baseUrl`; the `agent_id` in the body selects which data agent runs.\n\n## Setup\n\n1. Set the `token` collection variable to your Heisenberg bearer token (see /auth in the landing app to obtain one).\n2. The `baseUrl` defaults to the production gateway and rarely needs changing.\n\n## Notes\n\n- All endpoints are POST to the same URL.\n- `agent_id` chooses the data agent; `params` are agent-specific filters.\n- Pagination via `pagination.limit` and `pagination.offset` (where supported).\n- `formatter_config.format_type` accepts `raw` (default).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Prediction Market Intelligence API",
+      "description": "The Heisenberg Prediction Market Intelligence API provides unified, real-time access to prediction market data across multiple platforms through a single, standardized interface.",
+      "item": [
+        {
+          "name": "Polymarket",
+          "item": [
+            {
+              "name": "Polymarket Markets",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"agent_id\": 574,\n  \"params\": {\n    \"min_volume\": \"100\",\n    \"condition_id\": \"0xeaff81adbcd9dcd88a73a41402cb4a6b87234213a6b3ecaa0441126cde6d5b7f\",\n    \"market_slug\": \"bitcoin-up-or-down-january-17-3pm-et\",\n    \"event_slug\": \"bitcoin-up-or-down-january-17-3pm-et\",\n    \"end_date_min\": \"1768467703\",\n    \"end_date_max\": \"1769213303\",\n    \"closed\": \"True\"\n  },\n  \"pagination\": {\n    \"limit\": 100,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ]
+                },
+                "description": "Search markets on Polymarket using different filters including market_slug, min_volume, and etc.\n\n### Available Filters\n\n| Parameter | Type | Description | Example |\n| --- | --- | --- | --- |\n| `closed` | String (Boolean) | Market status - \"False\" for open, \"True\" for closed. If not set, both open and closed markets are returned. | `\"False\"` |\n| `min_volume` | String | Minimum trading volume filter | `\"1000\"` |\n| `market_slug` | String | Market identifier or keyword search | `\"bitcoin\"` |\n| `end_date_min` | String (Unix timestamp) | Filter markets ending after this timestamp (inclusive) | `\"1701388800\"` |\n| `end_date_max` | String (Unix timestamp) | Filter markets ending before this timestamp (inclusive) | `\"1704067199\"` |\n\n### Response Fields\n\n| Field | Type | Description |\n| --- | --- | --- |\n| `condition_id` | String | Ethereum condition ID for the market |\n| `question` | String | Market question/title |\n| `slug` | String | URL-friendly market identifier |\n| `event_slug` | String | URL-friendly event identifier |\n| `closed` | Boolean | Market status (false = open, true = closed) |\n| `volume_total` | Float | Total trading volume |\n| `start_date` | String (ISO 8601) | Market start timestamp |\n| `end_date` | String (ISO 8601) | Market end/resolution timestamp |\n| `close_date` | String (ISO 8601) | Market close timestamp |\n| `side_a_token_id` | String | Token ID of the first side of the market |\n| `side_b_token_id` | String | Token ID of the second side of the market |\n| `side_a_outcome` | String | Outcome of the first side of the market |\n| `side_b_outcome` | String | Outcome of the second side of the market |\n| `winning_outcome` | String | Winning outcome of the market |\n\n### Tips for Best Results\n\n- Use `closed: \"False\"` to get only tradeable (open) markets\n    \n- Combine `min_volume` with `closed` to find liquid, active markets\n    \n- Use partial slugs for broad searches (e.g., \"nba\" finds all NBA-related markets)\n    \n- Increase `limit` to 200 for bulk data retrieval\n    \n- Use `offset` for pagination through large result sets\n    \n- The `has_more` field indicates if additional pages exist\n    \n- Use `end_date_min` and `end_date_max` with Unix timestamps (as strings) to filter by market end dates\n\n---\n**agent_id:** `574`"
+              },
+              "response": [
+                {
+                  "name": "Example Response",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"agent_id\": 574,\n  \"params\": {\n    \"min_volume\": \"100\",\n    \"condition_id\": \"0xeaff81adbcd9dcd88a73a41402cb4a6b87234213a6b3ecaa0441126cde6d5b7f\",\n    \"market_slug\": \"bitcoin-up-or-down-january-17-3pm-et\",\n    \"event_slug\": \"bitcoin-up-or-down-january-17-3pm-et\",\n    \"end_date_min\": \"1768467703\",\n    \"end_date_max\": \"1769213303\",\n    \"closed\": \"True\"\n  },\n  \"pagination\": {\n    \"limit\": 100,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"timestamp\": \"\",\n  \"params\": {\n    \"closed\": \"True\",\n    \"condition_id\": \"0xeaff81adbcd9dcd88a73a41402cb4a6b87234213a6b3ecaa0441126cde6d5b7f\",\n    \"end_date_max\": \"1769213303\",\n    \"end_date_min\": \"1768467703\",\n    \"event_slug\": \"bitcoin-up-or-down-january-17-3pm-et\",\n    \"market_slug\": \"bitcoin-up-or-down-january-17-3pm-et\",\n    \"min_volume\": \"100\"\n  },\n  \"pagination\": {\n    \"limit\": 100,\n    \"offset\": 0,\n    \"has_more\": false\n  },\n  \"data\": {\n    \"results\": [\n      {\n        \"closed\": true,\n        \"closed_date\": \"2026-01-17T22:07:24Z\",\n        \"condition_id\": \"0xeaff81adbcd9dcd88a73a41402cb4a6b87234213a6b3ecaa0441126cde6d5b7f\",\n        \"end_date\": \"2026-01-17T21:00:00Z\",\n        \"event_slug\": \"bitcoin-up-or-down-january-17-3pm-et\",\n        \"question\": \"Bitcoin Up or Down - January 17, 3PM ET\",\n        \"side_a_outcome\": \"Up\",\n        \"side_a_token_id\": \"54962395221233298907357564706944806093710338832907683007646483576474886134345\",\n        \"side_b_outcome\": \"Down\",\n        \"side_b_token_id\": \"99436386356623686771311452414494038846982778884699006473918967429453507432222\",\n        \"slug\": \"bitcoin-up-or-down-january-17-3pm-et\",\n        \"start_date\": \"2026-01-15T20:01:06.506385Z\",\n        \"volume_total\": 104456.760687,\n        \"winning_outcome\": \"Up\"\n      }\n    ]\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Polymarket Trades",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"agent_id\": 556,\n  \"params\": {\n    \"proxy_wallet\": \"ALL\",\n    \"condition_id\": \"ALL\",\n    \"market_slug\": \"bitcoin-up-or-down-january-9-10am-et\",\n    \"side\": \"BUY\",\n    \"start_time\": \"1767973812\",\n    \"end_time\": \"1767973860\"\n  },\n  \"pagination\": {\n    \"limit\": 10,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ]
+                },
+                "description": "Returns historical trade data from Polymarket with different filters such as trader's address and market slug.\n\n### Available Filters\n\n| Parameter | Type | Description | Example |\n| --- | --- | --- | --- |\n| `market_slug` | String | Filter trades by specific market | `\"bitcoin-up-or-down-january-9-10am-et\"` |\n| `proxy_wallet` | String | Filter by wallet address | `\"0xbbaa9ffc1bcd8772262384a1bd84ad48c99badff\"` |\n| `condition_id` | String | Ethereum condition ID for the market | `\"0xb0fb3465776819e046055164c6fc355e9d3d7da36cd7a2ef7c7658791784e97d\"` |\n| `start_time` | String (Unix timestamp) | Trades after this timestamp (inclusive) | `\"1603719954\"` |\n| `end_time` | String (Unix timestamp) | Trades before this timestamp (inclusive) | `\"2237550354\"` |\n| `side` | String | Trade direction: \"BUY\" or \"SELL\" | `\"SELL\"` |\n\n### Response Fields\n\n| Field | Type | Description |\n| --- | --- | --- |\n| `id` | String | Unique trade identifier |\n| `condition_id` | String | Ethereum condition ID for the market |\n| `price` | Float | Price per share (0-1 range) |\n| `side` | String | Trade direction: \"BUY\" or \"SELL\" |\n| `size` | Float | Number of shares traded |\n| `timestamp` | String (ISO 8601) | Timestamp of trade execution |\n| `transaction_hash` | String | Ethereum transaction hash |\n| `slug` | String | Market identifier |\n| `outcome` | String | Trade outcome (e.g., \"Yes\", \"No\") |\n| `proxy_wallet` | String | Trader's wallet address |\n\n### Tips for Best Results\n\n- Use Unix timestamps (as strings) for `start_time` and `end_time` filtering\n    \n- Combine `market_slug` and time filters for focused analysis\n    \n- Use `side` parameter to filter by trade direction (\"BUY\" or \"SELL\")\n    \n- Use pagination for large datasets to avoid timeouts\n    \n- Transaction hashes can be used to verify trades on-chain\n    \n- Combine multiple filters for sophisticated queries\n\n---\n**agent_id:** `556`"
+              },
+              "response": [
+                {
+                  "name": "Example Response",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"agent_id\": 556,\n  \"params\": {\n    \"proxy_wallet\": \"ALL\",\n    \"condition_id\": \"ALL\",\n    \"market_slug\": \"bitcoin-up-or-down-january-9-10am-et\",\n    \"side\": \"BUY\",\n    \"start_time\": \"1767973812\",\n    \"end_time\": \"1767973860\"\n  },\n  \"pagination\": {\n    \"limit\": 10,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"timestamp\": \"\",\n  \"params\": {\n    \"condition_id\": \"ALL\",\n    \"end_time\": \"1767973860\",\n    \"market_slug\": \"bitcoin-up-or-down-january-9-10am-et\",\n    \"proxy_wallet\": \"ALL\",\n    \"side\": \"BUY\",\n    \"start_time\": \"1767973812\",\n    \"wallet_proxy\": \"ALL\"\n  },\n  \"pagination\": {\n    \"limit\": 10,\n    \"offset\": 0,\n    \"has_more\": true\n  },\n  \"data\": {\n    \"results\": [\n      {\n        \"condition_id\": \"0x584654c869a3f1868f3ad1248e11ea988f3c4e332002839c6cac0e6db94485ee\",\n        \"id\": \"0x19320a9cfc47d70e2ac56c25b3555a34f402484a236267a8c220fa060eba74c7_0x1e30835026c910cd5f676a504ce8c39666917f402dfe93bb46c19adf6b152c13\",\n        \"outcome\": \"Down\",\n        \"price\": 0.001,\n        \"proxy_wallet\": \"0x11514fb5ef1e3fe110691243714fcf2182db1fed\",\n        \"side\": \"BUY\",\n        \"size\": 225.23,\n        \"slug\": \"bitcoin-up-or-down-january-9-10am-et\",\n        \"timestamp\": \"2026-01-09T15:51:00Z\",\n        \"transaction_hash\": \"0x19320a9cfc47d70e2ac56c25b3555a34f402484a236267a8c220fa060eba74c7\"\n      },\n      {\n        \"condition_id\": \"0x584654c869a3f1868f3ad1248e11ea988f3c4e332002839c6cac0e6db94485ee\",\n        \"id\": \"0x19320a9cfc47d70e2ac56c25b3555a34f402484a236267a8c220fa060eba74c7_0xb07225fa95a2b5dd0f15b3f41f07657d9eb9e928268d4e5ae9fdf7e178049ac7\",\n        \"outcome\": \"Down\",\n        \"price\": 0.001,\n        \"proxy_wallet\": \"0x11514fb5ef1e3fe110691243714fcf2182db1fed\",\n        \"side\": \"BUY\",\n        \"size\": 14.99,\n        \"slug\": \"bitcoin-up-or-down-january-9-10am-et\",\n        \"timestamp\": \"2026-01-09T15:51:00Z\",\n        \"transaction_hash\": \"0x19320a9cfc47d70e2ac56c25b3555a34f402484a236267a8c220fa060eba74c7\"\n      }\n    ]\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Polymarket Candlesticks",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"agent_id\": 568,\n  \"params\": {\n    \"token_id\": \"58639447033085668146701215689433308999613524738987821507545529427932862502961\",\n    \"interval\": \"1m\",\n    \"start_time\": \"1769219100\",\n    \"end_time\": \"1769508420\"\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ]
+                },
+                "description": "Retrieves past candlestick data for a token associated with a market given `token_id` across a specified time interval.\n\n### Available Filters\n\n| Parameter | Type | Description | Example |\n| --- | --- | --- | --- |\n| `token_id` | String | Token ID of the associated Market. | `\"58639447033085668146701215689433308999613524738987821507545529427932862502961\"` |\n| `interval` | String | Interval of the candlestick. Possible values are `1m` `5m` `15m` `1h` `4h` `1d` `1w` .  <br>  <br>There are range limits for interval and the end_time will be capped:  <br>  <br>`1m`: max range 7 days  <br>`5m`: max range 15 days  <br>`15m`: max range 30 days  <br>`1h`: max range 90 days  <br>`4h`: max range 180 days  <br>`1d`: max range 360 days  <br>`1w`: max range 360 days | `\"5m\"` |\n| `start_time` | String (Unix timestamp) | Filter after this timestamp | `\"1701388800\"` |\n| `end_time` | String (Unix timestamp) | Filter before this timestamp | `\"1704067199\"` |\n\n### Response Fields\n\n| Field | Type | Description |\n| --- | --- | --- |\n| `candle_time` | String (ISO 8601) | Timestamp representing the start time of the candlestick interval |\n| `open` | String (Decimal) | Opening price for the interval |\n| `high` | String (Decimal) | Highest traded price during the interval |\n| `low` | String (Decimal) | Lowest traded price during the interval |\n| `close` | String (Decimal) | Closing price for the interval |\n| `mean` | String (Decimal) | Mean (average) traded price during the interval |\n| `volume` | String (Decimal) | Total traded volume during the interval |\n| `trade_count` | Integer | Number of trades executed during the interval |\n| `outcome` | String | Market outcome this candlestick represents (e.g., `Yes`, `No`) |\n| `condition_id` | String | Ethereum condition ID identifying the underlying market |\n| `token_id` | String | Blockchain token identifier for the specific market outcome |\n| `ask_open` | String (Decimal) | Opening ask price for the interval |\n| `ask_high` | String (Decimal) | Highest ask price during the interval |\n| `ask_low` | String (Decimal) | Lowest ask price during the interval |\n| `ask_close` | String (Decimal) | Closing ask price for the interval |\n| `bid_open` | String (Decimal) | Opening bid price for the interval |\n| `bid_high` | String (Decimal) | Highest bid traded price during the interval |\n| `bid_low` | String (Decimal) | Lowest bid price during the interval |\n| `bid_close` | String (Decimal) | Closing bid price for the interval |\n| `spread` | String (Decimal) \\| null | Bid-ask spread (ask_close − bid_close). `null` when either side is unavailable. |\n\n### Tips for Best Results\n\n- Limit the duration with proper `start_time` and `end_time`. Use shorter intervals for shorter durations, such as `1m` or `5m`\n\n---\n**agent_id:** `568`"
+              },
+              "response": [
+                {
+                  "name": "Example Response",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"agent_id\": 568,\n  \"params\": {\n    \"token_id\": \"58639447033085668146701215689433308999613524738987821507545529427932862502961\",\n    \"interval\": \"1m\",\n    \"start_time\": \"1769219100\",\n    \"end_time\": \"1769508420\"\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"timestamp\": \"\",\n  \"params\": {\n    \"end_time\": \"1770083100\",\n    \"interval\": \"4h\",\n    \"start_time\": \"1769910300\",\n    \"token_id\": \"78633590736077251574794513664747155551297291244492840448622550955320930591622\"\n  },\n  \"pagination\": {\n    \"limit\": 200,\n    \"offset\": 0,\n    \"has_more\": false\n  },\n  \"data\": {\n    \"results\": [\n      {\n        \"ask_close\": \"0.5100\",\n        \"ask_high\": \"0.9900\",\n        \"ask_low\": \"0.5100\",\n        \"ask_open\": \"0.9900\",\n        \"bid_close\": \"0.5000\",\n        \"bid_high\": \"0.5000\",\n        \"bid_low\": \"0.0100\",\n        \"bid_open\": \"0.0100\",\n        \"candle_time\": \"2026-02-01T00:00:00Z\",\n        \"close\": \"0.5100\",\n        \"condition_id\": \"0x18b1c135d0a40c5894da9412e77311827d9caf16cf4cd6591b247a34730af919\",\n        \"high\": \"0.5100\",\n        \"low\": \"0.5000\",\n        \"mean\": \"0.5033\",\n        \"open\": \"0.5000\",\n        \"outcome\": \"No\",\n        \"spread\": \"0.0100\",\n        \"token_id\": \"78633590736077251574794513664747155551297291244492840448622550955320930591622\",\n        \"trade_count\": 6,\n        \"volume\": \"135.97\"\n      },\n      {\n        \"ask_close\": \"0.5100\",\n        \"ask_high\": \"0.9900\",\n        \"ask_low\": \"0.5100\",\n        \"ask_open\": \"0.9900\",\n        \"bid_close\": \"0.5000\",\n        \"bid_high\": \"0.5000\",\n        \"bid_low\": \"0.0100\",\n        \"bid_open\": \"0.0100\",\n        \"candle_time\": \"2026-02-01T04:00:00Z\",\n        \"close\": \"0.5100\",\n        \"condition_id\": \"0x18b1c135d0a40c5894da9412e77311827d9caf16cf4cd6591b247a34730af919\",\n        \"high\": \"0.5100\",\n        \"low\": \"0.5000\",\n        \"mean\": \"0.5038\",\n        \"open\": \"0.5000\",\n        \"outcome\": \"No\",\n        \"spread\": \"0.0100\",\n        \"token_id\": \"78633590736077251574794513664747155551297291244492840448622550955320930591622\",\n        \"trade_count\": 15,\n        \"volume\": \"1020.08\"\n      }\n    ]\n  },\n  \"request_id\": \"\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Polymarket Price Jumps",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"agent_id\": 596,\n  \"params\": {\n    \"token_id\": \"99787107393065498256888522570939526464960671564345515510320748534859284179297\",\n    \"resolution\": \"15m\",\n    \"min_change_pct\": \"10\",\n    \"lookback_hours\": \"24\"\n  },\n  \"pagination\": {\n    \"limit\": 10,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ]
+                },
+                "description": "Detect significant price jumps on a Polymarket market by scanning candlestick data bucketed at a chosen resolution. Returns all candle-to-candle moves exceeding the configured threshold, sorted by magnitude.\n\n**When to use:** Identifying sharp price movements on a specific market — for trade timing analysis, smart money investigation, or anomaly detection. To find who traded around a detected jump, feed `jump_time` into Polymarket Trades (556) with a narrow time window. For the full price chart, use Polymarket Candlesticks (568). For market discovery, use Polymarket Markets (574).\n\n### Available Filters\n\n| Parameter | Type | Description | Example |\n| --- | --- | --- | --- |\n| `token_id` | String | Token ID of the specific outcome. Use Polymarket Markets (574) to find it. | `\"99787107...\"` |\n| `resolution` | String | Candle bucket size — `1m`, `5m`, `15m`, `1h`, `4h`, `1d`. Default: `15m`. | `\"15m\"` |\n| `min_change_pct` | String | Minimum absolute % price change to qualify as a jump. Default: `10`. | `\"10\"` |\n| `lookback_hours` | String | Hours to scan back from now. Default: `24`. Increase for sparse or older markets. | `\"24\"` |\n\n### Response Fields\n\n| Field | Type | Description |\n| --- | --- | --- |\n| `jump_time` | String (ISO 8601) | Timestamp of the candle where the jump occurred |\n| `condition_id` | String | Hex condition ID of the market |\n| `token_id` | String | Token ID of the outcome |\n| `outcome` | String | Outcome label |\n| `price_before` | String (Decimal) | Price at the start of the candle |\n| `price_after` | String (Decimal) | Price at the end of the candle |\n| `change_pct` | String (Decimal) | Percentage change (negative = price dropped) |\n| `direction` | String | `up` or `down` |\n| `volume` | String (Decimal) | Volume during the candle |\n| `trade_count` | Integer | Number of trades during the candle |\n\n---\n**agent_id:** `596`"
+              },
+              "response": [
+                {
+                  "name": "Example Response",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"agent_id\": 596,\n  \"params\": {\n    \"token_id\": \"99787107393065498256888522570939526464960671564345515510320748534859284179297\",\n    \"resolution\": \"15m\",\n    \"min_change_pct\": \"10\",\n    \"lookback_hours\": \"24\"\n  },\n  \"pagination\": {\n    \"limit\": 10,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"timestamp\": \"\",\n  \"params\": {\n    \"lookback_hours\": \"24\",\n    \"min_change_pct\": \"10\",\n    \"resolution\": \"15m\",\n    \"token_id\": \"99787107393065498256888522570939526464960671564345515510320748534859284179297\"\n  },\n  \"pagination\": {\n    \"limit\": 10,\n    \"offset\": 0,\n    \"has_more\": false\n  },\n  \"data\": {\n    \"results\": [\n      {\n        \"change_pct\": \"-16.67\",\n        \"condition_id\": \"0xbcacd5a055f5a9ced6f69f122216c073dd6987d08253fc07bbcc168fa5b81d55\",\n        \"direction\": \"down\",\n        \"jump_time\": \"2026-04-06T02:00:00Z\",\n        \"outcome\": \"Yes\",\n        \"price_after\": \"0.1500\",\n        \"price_before\": \"0.1800\",\n        \"token_id\": \"99787107393065498256888522570939526464960671564345515510320748534859284179297\",\n        \"trade_count\": 28,\n        \"volume\": \"7350.07\"\n      },\n      {\n        \"change_pct\": \"14.29\",\n        \"condition_id\": \"0xbcacd5a055f5a9ced6f69f122216c073dd6987d08253fc07bbcc168fa5b81d55\",\n        \"direction\": \"up\",\n        \"jump_time\": \"2026-04-05T19:30:00Z\",\n        \"outcome\": \"Yes\",\n        \"price_after\": \"0.1600\",\n        \"price_before\": \"0.1400\",\n        \"token_id\": \"99787107393065498256888522570939526464960671564345515510320748534859284179297\",\n        \"trade_count\": 3,\n        \"volume\": \"264.35\"\n      }\n    ]\n  },\n  \"request_id\": \"\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Polymarket Orderbook",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"agent_id\": 572,\n  \"params\": {\n    \"token_id\": \"69435545313357346912686520645149775930858973121193492847015767460308803044235\",\n    \"start_time\": \"1769902905868\",\n    \"end_time\": \"1770034843377\"\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ]
+                },
+                "description": "Gets past order book snapshots for a specific `token_id` during a chosen time range.\n\n### Available Filters\n\n| Parameter | Type | Description | Example |\n| --- | --- | --- | --- |\n| `token_id` | String | Token ID of the associated Market. | `\"69435545313357346912686520645149775930858973121193492847015767460308803044235\"` |\n| `start_time` | String (Unix timestamp in **milliseconds**) | Filter after this timestamp | `\"1769902905868\"` |\n| `end_time` | String (Unix timestamp in **milliseconds**) | Filter before this timestamp | `\"1770034843377\"` |\n\n### Response Fields\n\n| Field | Type | Description |\n| --- | --- | --- |\n| `timestamp` | String (ISO 8601) | Timestamp representing the time of the data |\n| `token_id` | String | Blockchain token identifier for the specific market outcome |\n| `asks` | String (List) | asks data |\n| `bids` | String (List) | bids data |\n\n---\n**agent_id:** `572`"
+              },
+              "response": [
+                {
+                  "name": "Example Response",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"agent_id\": 572,\n  \"params\": {\n    \"token_id\": \"69435545313357346912686520645149775930858973121193492847015767460308803044235\",\n    \"start_time\": \"1769902905868\",\n    \"end_time\": \"1770034843377\"\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"timestamp\": \"\",\n  \"params\": {\n    \"end_time\": \"1770034843377\",\n    \"start_time\": \"1769902905868\",\n    \"token_id\": \"69435545313357346912686520645149775930858973121193492847015767460308803044235\"\n  },\n  \"pagination\": {\n    \"limit\": 200,\n    \"offset\": 0,\n    \"has_more\": true\n  },\n  \"data\": {\n    \"results\": [\n      {\n        \"asks\": \"[{\\\"size\\\": \\\"60\\\", \\\"price\\\": \\\"0.99\\\"}, {\\\"size\\\": \\\"723.17\\\", \\\"price\\\": \\\"0.93\\\"}, {\\\"size\\\": \\\"12\\\", \\\"price\\\": \\\"0.91\\\"}]\",\n        \"bids\": \"[{\\\"size\\\": \\\"60\\\", \\\"price\\\": \\\"0.01\\\"}, {\\\"size\\\": \\\"25\\\", \\\"price\\\": \\\"0.02\\\"}, {\\\"size\\\": \\\"5.63\\\", \\\"price\\\": \\\"0.03\\\"}, {\\\"size\\\": \\\"12\\\", \\\"price\\\": \\\"0.09\\\"}, {\\\"size\\\": \\\"12\\\", \\\"price\\\": \\\"0.19\\\"}, {\\\"size\\\": \\\"200\\\", \\\"price\\\": \\\"0.28\\\"}, {\\\"size\\\": \\\"29.48\\\", \\\"price\\\": \\\"0.29\\\"}]\",\n        \"timestamp\": \"2026-02-02T12:01:20.885Z\",\n        \"token_id\": \"69435545313357346912686520645149775930858973121193492847015767460308803044235\"\n      },\n      {\n        \"asks\": \"[{\\\"size\\\": \\\"60\\\", \\\"price\\\": \\\"0.99\\\"}, {\\\"size\\\": \\\"5\\\", \\\"price\\\": \\\"0.98\\\"}, {\\\"size\\\": \\\"723.17\\\", \\\"price\\\": \\\"0.93\\\"}, {\\\"size\\\": \\\"12\\\", \\\"price\\\": \\\"0.91\\\"}]\",\n        \"bids\": \"[{\\\"size\\\": \\\"60\\\", \\\"price\\\": \\\"0.01\\\"}, {\\\"size\\\": \\\"30\\\", \\\"price\\\": \\\"0.02\\\"}, {\\\"size\\\": \\\"5.63\\\", \\\"price\\\": \\\"0.03\\\"}, {\\\"size\\\": \\\"12\\\", \\\"price\\\": \\\"0.09\\\"}, {\\\"size\\\": \\\"12\\\", \\\"price\\\": \\\"0.19\\\"}, {\\\"size\\\": \\\"200\\\", \\\"price\\\": \\\"0.28\\\"}, {\\\"size\\\": \\\"29.48\\\", \\\"price\\\": \\\"0.29\\\"}]\",\n        \"timestamp\": \"2026-02-02T10:29:08.324Z\",\n        \"token_id\": \"69435545313357346912686520645149775930858973121193492847015767460308803044235\"\n      }\n    ]\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Polymarket PnL",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"agent_id\": 569,\n  \"params\": {\n    \"granularity\": \"1d\",\n    \"wallet\": \"0x8e433d051bfb5cc6a1f7e5a0452029b7ffb4a3cd\",\n    \"start_time\": \"2026-02-10\",\n    \"end_time\": \"2026-02-28\"\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ]
+                },
+                "description": "Retrieves realized profit and loss (PnL) for a given wallet address over a specified time range and aggregation interval. You may optionally filter results to a single market using `condition_id`. Unlike Polymarket’s dashboard, which displays unrealized PnL, this API reports **realized gains only**, calculated from confirmed sell transactions or fully settled (closed) markets.\n\n### Available Filters\n\n| Parameter | Type | Description | Example |\n| --- | --- | --- | --- |\n| `wallet` | String | Wallet Id. | `\"0x72a17d9c726825abd78575153b809e9cbcac1950\"` |\n| `granularity` | String | Aggregation interval. Possible values are `1d` `3d` `1w` `1m` `all` | `1w` |\n| `start_time` | String (date) | Filter after this timestamp | `\"2026-01-04\"` |\n| `end_time` | String (date) | Filter before this timestamp | `\"2026-01-28\"` |\n| `condition_id` | String | Market condition Id. | `\"0x5ccfe1b69a582d2985db08a8481a0d74c314b1fce9b4711ae2efb2c6467fe6aa\"` |\n\n### Response Fields\n\n| Field | Type | Description |\n| --- | --- | --- |\n| `date` | String (ISO 8601) | Date for which the performance metrics are aggregated |\n| `proxy_wallet` | String | Wallet address for which performance is calculated |\n| `invested` | String (Decimal) | Total amount invested during the period |\n| `pnl` | String (Decimal) | Net profit and loss for the period (negative values indicate a loss) |\n| `trades` | Integer | Total number of trades executed during the period |\n| `wins` | Integer | Number of profitable trades |\n| `losses` | Integer | Number of losing trades |\n| `win_rate` | String (Decimal) | Proportion of winning trades (0–1 or percentage, depending on client interpretation) |\n\n---\n**agent_id:** `569`"
+              },
+              "response": [
+                {
+                  "name": "Example Response",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"agent_id\": 569,\n  \"params\": {\n    \"granularity\": \"1d\",\n    \"wallet\": \"0x8e433d051bfb5cc6a1f7e5a0452029b7ffb4a3cd\",\n    \"start_time\": \"2026-02-10\",\n    \"end_time\": \"2026-02-28\"\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"timestamp\": \"\",\n  \"params\": {\n    \"condition_id\": \"ALL\",\n    \"end_time\": \"2026-02-28\",\n    \"granularity\": \"1d\",\n    \"start_time\": \"2026-02-10\",\n    \"wallet\": \"0x8e433d051bfb5cc6a1f7e5a0452029b7ffb4a3cd\"\n  },\n  \"pagination\": {\n    \"limit\": 200,\n    \"offset\": 0,\n    \"has_more\": true\n  },\n  \"data\": {\n    \"results\": [\n      {\n        \"date\": \"2026-02-19T00:00:00Z\",\n        \"invested\": \"830494.18\",\n        \"losses\": 0,\n        \"pnl\": \"0.00\",\n        \"proxy_wallet\": \"0x8e433d051bfb5cc6a1f7e5a0452029b7ffb4a3cd\",\n        \"trades\": 3342,\n        \"win_rate\": \"0.00\",\n        \"wins\": 0\n      },\n      {\n        \"date\": \"2026-02-20T00:00:00Z\",\n        \"invested\": \"241245.70\",\n        \"losses\": 18,\n        \"pnl\": \"-302209.22\",\n        \"proxy_wallet\": \"0x8e433d051bfb5cc6a1f7e5a0452029b7ffb4a3cd\",\n        \"trades\": 406,\n        \"win_rate\": \"0.49\",\n        \"wins\": 2\n      }\n    ]\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Polymarket PnL Leaderboard",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"agent_id\": 579,\n  \"params\": {\n    \"wallet_address\": \"ALL\",\n    \"leaderboard_period\": \"1d\"\n  },\n  \"pagination\": {\n    \"limit\": 50,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ]
+                },
+                "description": "# **Leaderboard API**\n\nReturns ranked wallet performance data from polymarket.leaderboard filtered by period and optional performance thresholds.\n\nThis endpoint allows you to:\n\n• View leaderboard rankings for a selected time window\n\n• Filter by wallet address\n\n• Apply minimum and maximum performance thresholds\n\n• Retrieve structured leaderboard data ready for UI rendering\n\n### Available Filters\n\n| Parameter | Type | Description | Example |\n| --- | --- | --- | --- |\n| `wallet_address` | String | Wallet address filter. Use `\"ALL\"` to return all wallets, or provide a specific address to filter results to that wallet. | `\"0xabc123...\"` |\n| `leaderboard_period` | String | Leaderboard time window. Allowed values: `1d`, `3d`, `7d`, `30d`. Each period has an independent ranking. | `\"7d\"` |\n| `min_total_pnl` | String (numeric) | Minimum total PnL (inclusive). Filters wallets with `total_pnl ≥ min_total_pnl`. Do not set for no filter. | `\"100\"` |\n| `max_total_pnl` | String (numeric) | Maximum total PnL (inclusive). Do not set for no filter. | `\"1000\"` |\n| `min_win_rate` | String (numeric) | Minimum win rate (0–1). Filters wallets with `win_rate ≥ min_win_rate`. Do not set for no filter. | `\"0.5\"` |\n| `max_win_rate` | String (numeric) | Maximum win rate (0–1). Do not set for no filter. | `\"0.9\"` |\n| `min_sharpe_ratio` | String (numeric) | Minimum Sharpe ratio (inclusive). Filters wallets with `sharpe_ratio ≥ min_sharpe_ratio`. Do not set for no filter. | `\"1.0\"` |\n| `max_sharpe_ratio` | String (numeric) | Maximum Sharpe ratio (inclusive). Do not set for no filter. | `\"2.0\"` |\n\n### Response Fields\n\n| Field | Type | Description |\n| --- | --- | --- |\n| `rank` | Integer | Leaderboard rank within the selected period |\n| `address` | String | Wallet address |\n| `total_pnl` | String (Decimal) | Total profit and loss for the period (negative values indicate a loss) |\n| `roi` | String (Decimal) | Return on investment |\n| `win_rate` | String (Decimal) | Win percentage (0–1) |\n| `sharpe_ratio` | String (Decimal) | Risk-adjusted performance metric |\n| `total_volume` | String (Decimal) | Total trading volume |\n| `markets_traded` | Integer | Number of unique markets traded |\n| `total_trades` | Integer | Total number of trades executed |\n\n---\n**agent_id:** `579`"
+              },
+              "response": [
+                {
+                  "name": "Example Response",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"agent_id\": 579,\n  \"params\": {\n    \"wallet_address\": \"ALL\",\n    \"leaderboard_period\": \"1d\"\n  },\n  \"pagination\": {\n    \"limit\": 50,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"timestamp\": \"\",\n  \"params\": {\n    \"leaderboard_period\": \"1d\",\n    \"max_sharpe_ratio\": \"-1.0\",\n    \"max_total_pnl\": \"-1.0\",\n    \"max_win_rate\": \"-1.0\",\n    \"min_sharpe_ratio\": \"-1.0\",\n    \"min_total_pnl\": \"-1.0\",\n    \"min_win_rate\": \"-1.0\",\n    \"wallet_address\": \"ALL\"\n  },\n  \"pagination\": {\n    \"limit\": 50,\n    \"offset\": 0,\n    \"has_more\": true\n  },\n  \"data\": {\n    \"results\": [\n      {\n        \"address\": \"0x0720803c7cb0d0c5a928787b3b7ea148c6831cdb\",\n        \"markets_traded\": 1,\n        \"rank\": 1,\n        \"roi\": \"0.414952\",\n        \"sharpe_ratio\": null,\n        \"total_pnl\": \"1494121.7168\",\n        \"total_trades\": 69,\n        \"total_volume\": \"3600711.99\",\n        \"win_rate\": \"1.0000\"\n      },\n      {\n        \"address\": \"0xe90bec87d9ef430f27f9dcfe72c34b76967d5da2\",\n        \"markets_traded\": 50,\n        \"rank\": 2,\n        \"roi\": \"0.355880\",\n        \"sharpe_ratio\": \"0.2847\",\n        \"total_pnl\": \"1092294.3287\",\n        \"total_trades\": 1829,\n        \"total_volume\": \"3069274.68\",\n        \"win_rate\": \"0.6290\"\n      }\n    ]\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Wallet Stats All Time",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"agent_id\": 586,\n  \"params\": {\n    \"wallet_address\": \"0x6ac5bb06a9eb05641fd5e82640268b92f3ab4b6e\"\n  },\n  \"pagination\": {\n    \"limit\": 50,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ]
+                },
+                "description": "# **Wallet Stats All Time on Our data (\\~9mo)**\n\nReturns stats of a wallet over the entire time.\n\n### Available Filters\n\n| Parameter | Type | Description | Example |\n| --- | --- | --- | --- |\n| `wallet_address` | String | Wallet address filter. This is mandetory. | `\"0xabc123...\"` |\n\n### Response Fields\n\n| Field | Type | Description |\n| --- | --- | --- |\n| `proxy_wallet` | String | Proxy wallet address associated with the trading activity |\n| `total_trades` | Integer | Total number of trades executed |\n| `avg_trade_size` | String (Decimal) | Average size of each trade |\n| `avg_pnl_per_trade` | String (Decimal) | Average profit or loss generated per trade |\n| `total_invested` | String (Decimal) | Total capital invested across all trades |\n| `total_pnl` | String (Decimal) | Total profit and loss across all trades (negative values indicate a loss) |\n| `roi_pct` | String (Decimal) | Return on investment expressed as a percentage |\n| `last_updated` | String (ISO 8601 Timestamp) | Timestamp indicating when the metrics were last updated |\n\n---\n**agent_id:** `586`"
+              },
+              "response": [
+                {
+                  "name": "Example Response",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"agent_id\": 586,\n  \"params\": {\n    \"wallet_address\": \"0x6ac5bb06a9eb05641fd5e82640268b92f3ab4b6e\"\n  },\n  \"pagination\": {\n    \"limit\": 50,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"timestamp\": \"\",\n  \"params\": {\n    \"wallet_address\": \"0x6ac5bb06a9eb05641fd5e82640268b92f3ab4b6e\"\n  },\n  \"pagination\": {\n    \"limit\": 50,\n    \"offset\": 0,\n    \"has_more\": false\n  },\n  \"data\": {\n    \"results\": [\n      {\n        \"avg_pnl_per_trade\": \"2.26\",\n        \"avg_trade_size\": \"122.24\",\n        \"last_updated\": \"2026-03-14T00:00:00Z\",\n        \"proxy_wallet\": \"0x6ac5bb06a9eb05641fd5e82640268b92f3ab4b6e\",\n        \"roi_pct\": \"1.85\",\n        \"total_invested\": \"22785473.35\",\n        \"total_pnl\": \"420395.44\",\n        \"total_trades\": 186403\n      }\n    ]\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Heisenberg Leaderboard",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"agent_id\": 584,\n  \"params\": {\n    \"min_win_rate_15d\": \"0.45\",\n    \"max_win_rate_15d\": \"0.95\",\n    \"min_roi_15d\": \"0\",\n    \"min_total_trades_15d\": \"50\",\n    \"max_total_trades_15d\": \"100000\",\n    \"min_pnl_15d\": \"5000\",\n    \"sort_by\": \"roi\"\n  },\n  \"pagination\": {\n    \"limit\": 50,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ]
+                },
+                "description": "# Heisenberg Leaderboard API\n\nRanks Polymarket wallets using the proprietary **Heisenberg Score (H-Score)** — a composite metric designed to surface consistent, high-quality traders while filtering out bots, lucky streaks, and wash traders.\n\n## Available Filters\n\n| Parameter | Type | Description | Example |\n| --- | --- | --- | --- |\n| `min_roi_15d` | String | Minimum 15-day ROI | `\"0.2\"` |\n| `min_win_rate_15d` | String | Minimum 15-day win rate (0–1) | `\"0.45\"` |\n| `max_win_rate_15d` | String | Maximum 15-day win rate (0–1) | `\"0.95\"` |\n| `min_total_trades_15d` | String | Minimum trades in 15 days | `\"50\"` |\n| `max_total_trades_15d` | String | Maximum trades in 15 days | `\"20000\"` |\n| `min_pnl_15d` | String | Minimum realized PnL in USD over 15 days. Default: `\"5000\"` | `\"50000\"` |\n| `sort_by` | String | Sort metric. Default: `h_score`. Options: `h_score`, `roi`, `pnl`, `win_rate`, `trades`, `sharpe` | `\"pnl\"` |\n\n## Response Fields\n\n| Field | Type | Description |\n| --- | --- | --- |\n| `leaderboard_rank` | Integer | Rank by H-Score |\n| `wallet` | String | Wallet address |\n| `tier` | String | `Elite`, `Sharp`, `Solid`, or `Emerging` |\n| `h_score` | Decimal | Heisenberg Score |\n| `roi_pct_15d` | Decimal | 15-day ROI % |\n| `win_rate_pct_15d` | Decimal | 15-day win rate % |\n| `sharpe_ratio_15d` | Decimal | 15-day Sharpe ratio |\n| `total_trades_15d` | Integer | Trades in 15 days |\n| `markets_traded_15d` | Integer | Unique markets traded |\n| `total_pnl_15d` | Decimal | Realized PnL in USD |\n| `total_volume_15d` | Decimal | Total volume in USD |\n| `trajectory` | String | `improving`, `stable`, or `declining` |\n\n---\n**agent_id:** `584`"
+              },
+              "response": []
+            },
+            {
+              "name": "Wallet 360",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"agent_id\": 581,\n  \"params\": {\n    \"proxy_wallet\": \"0x204f72f35326db932158cba6adff0b9a1da95e14\",\n    \"window_days\": \"3\"\n  },\n  \"pagination\": {\n    \"limit\": 100,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ]
+                },
+                "description": "# Heisenberg Extensive Wallet Profile\n\nThe Heisenberg Extensive Wallet Profile provides a 360-degree view of any wallet on Polymarket, powered by over 60 carefully engineered performance, risk, behavioral, and activity metrics.\n\nIt goes beyond simple PnL tracking by analyzing trading frequency, win/loss dynamics, capital efficiency, risk-adjusted returns, market selection behavior, timing patterns, and exposure concentration. This comprehensive framework allows users to evaluate wallet quality, consistency, volatility, and strategic style with institutional-level depth.\n\n## **Available Filters**\n\n| Parameter | Type | Description | Example |\n| --- | --- | --- | --- |\n| `proxy_wallet` | String | Filter by wallet address. Required field. | `\"0xbbaa9...\"` |\n| `window_days` | String (int) | The duration that the metrics are calculated over. Possible values are `\"1\"`, `\"3\"`, `\"7\"`, and `\"15\"`. Required field. | `\"1\"`|\n\n---\n\n## **Response Fields**\n\n| Field | Type | Description |\n| --- | --- | --- |\n| `date` | String (ISO 8601) | Aggregation date |\n| `proxy_wallet` | String | Wallet address |\n| `calculation_window_days` | Integer | Number of days used for metric calculation |\n| `date_range_start` | String (ISO 8601) | Start date of calculation window |\n| `date_range_end` | String (ISO 8601) | End date of calculation window |\n| `total_trades` | Integer | Total number of trades |\n| `winning_trades` | Integer | Number of profitable trades |\n| `losing_trades` | Integer | Number of losing trades |\n| `win_rate` | String (Decimal) | Proportion of winning trades (0–1) |\n| `total_pnl` | String (Decimal) | Total profit and loss |\n| `total_invested` | String (Decimal) | Total capital invested |\n| `roi` | String (Decimal) | Return on investment |\n| `markets_traded` | Integer | Number of unique markets traded |\n| `last_active` | String (ISO 8601) | Timestamp of last activity |\n| `avg_position_size` | String (Decimal) | Average trade position size |\n| `best_trade` | String (Decimal) | Largest profitable trade |\n| `worst_trade` | String (Decimal) | Largest losing trade |\n| `sharpe_ratio` | String (Decimal) | Risk-adjusted return (Sharpe ratio) |\n| `sortino_ratio` | String (Decimal) | Downside risk-adjusted return |\n| `calmar_ratio` | String (Decimal) | Return relative to max drawdown |\n| `max_drawdown` | String (Decimal) | Maximum peak-to-trough decline |\n| `profit_factor` | String (Decimal) | Gross profit divided by gross loss |\n| `ulcer_index` | String (Decimal) | Drawdown severity index |\n| `gain_to_pain_ratio` | String (Decimal) | Total gains divided by total losses |\n| `drawdown_frequency` | String (Decimal) | Frequency of drawdowns |\n| `recovery_time_avg` | String (Decimal) | Average time to recover from drawdowns |\n| `performance_trend` | String | Performance trend classification (e.g., improving / stable / declining) |\n| `edge_decay` | String (Decimal) | Measure of strategy performance degradation |\n| `performance_by_category` | JSON | Performance breakdown by market category |\n| `category_diversity_score` | String (Decimal) | Diversification score across categories |\n| `days_active` | Integer | Number of active trading days |\n| `annualized_return` | String (Decimal) | Annualized return |\n| `win_rate_last_30d` | String (Decimal) | Win rate over last 30 days |\n| `win_rate_z_score` | String (Decimal) | Statistical deviation of win rate |\n| `suspicious_win_rate_flag` | Boolean | TRUE if win rate is statistically suspicious |\n| `dominant_market_id` | String | Market contributing most PnL |\n| `dominant_market_pnl` | String (Decimal) | PnL from dominant market |\n| `market_concentration_ratio` | String (Decimal) | Concentration of returns in top market |\n| `num_markets_traded` | Integer | Total distinct markets traded |\n| `single_market_dependence_flag` | Boolean | TRUE if wallet depends heavily on one market |\n| `suspicious_timing_trades` | Integer | Number of trades flagged for suspicious timing |\n| `total_timed_trades` | Integer | Total trades evaluated for timing analysis |\n| `timing_hit_rate` | String (Decimal) | Success rate of timing-based trades |\n| `timing_z_score` | String (Decimal) | Statistical deviation of timing performance |\n| `timing_anomaly_flag` | Boolean | TRUE if anomalous timing behavior detected |\n| `stddev_position_size` | String (Decimal) | Standard deviation of trade size |\n| `coefficient_of_variation` | String (Decimal) | Relative variability of position size |\n| `position_size_volatility_flag` | Boolean | TRUE if position sizing is unusually volatile |\n| `similar_wallets_count` | Integer | Number of wallets with correlated behavior |\n| `trade_timing_correlation_max` | String (Decimal) | Maximum timing correlation with other wallets |\n| `sybil_risk_score` | String (Decimal) | Probability score of Sybil behavior |\n| `sybil_risk_flag` | Boolean | TRUE if Sybil risk detected |\n| `perfect_entry_count` | Integer | Count of statistically perfect entries |\n| `perfect_exit_count` | Integer | Count of statistically perfect exits |\n| `total_closed_positions` | Integer | Total fully closed positions |\n| `perfect_timing_score` | String (Decimal) | Composite perfect timing score |\n| `perfect_timing_flag` | Boolean | TRUE if timing performance is statistically abnormal |\n| `combined_risk_score` | String (Decimal) | Aggregate behavioral risk score |\n| `risk_level` | String | Risk classification (e.g., LOW / MEDIUM / HIGH) |\n| `flagged_metrics` | Array\\[String\\] | List of triggered risk metric identifiers |\n| `statistical_confidence` | String (Decimal) | Confidence level of statistical evaluation |\n| `curve_smoothness` | String (Decimal) | Smoothness metric of equity curve |\n| `equity_curve_pattern` | String | Equity curve pattern classification |\n| `trade_size_stdev` | String (Decimal) | Standard deviation of trade sizes |\n| `max_position_pct` | String (Decimal) | Maximum single position as % of capital |\n| `position_size_consistency` | String (Decimal) | Consistency metric of position sizing |\n\n---\n**agent_id:** `581`"
+              },
+              "response": [
+                {
+                  "name": "Example Response",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"agent_id\": 581,\n  \"params\": {\n    \"proxy_wallet\": \"0x204f72f35326db932158cba6adff0b9a1da95e14\",\n    \"window_days\": \"3\"\n  },\n  \"pagination\": {\n    \"limit\": 100,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"timestamp\": \"\",\n  \"params\": {\n    \"proxy_wallet\": \"0x204f72f35326db932158cba6adff0b9a1da95e14\",\n    \"window_days\": \"3\"\n  },\n  \"pagination\": {\n    \"limit\": 100,\n    \"offset\": 0,\n    \"has_more\": true\n  },\n  \"data\": {\n    \"results\": [\n      {\n        \"annualized_return\": 4.7138,\n        \"avg_position_size\": 2379.96,\n        \"best_trade\": 75126.54,\n        \"calculation_window_days\": 3,\n        \"calmar_ratio\": null,\n        \"category_diversity_score\": 1.6501,\n        \"coefficient_of_variation\": 3.9035,\n        \"combined_risk_score\": 10,\n        \"curve_smoothness\": 0.0292,\n        \"date\": \"2026-03-15T00:00:00Z\",\n        \"date_range_end\": \"2026-03-15T00:00:00Z\",\n        \"date_range_start\": \"2026-03-13T00:00:00Z\",\n        \"days_active\": 3,\n        \"dominant_market_id\": \"0x42a016b0a4bdf4de840334551b04bda95fcf02e4626c60bb49e3b1f1530067a3\",\n        \"dominant_market_pnl\": -68490.68,\n        \"drawdown_frequency\": 0,\n        \"edge_decay\": null,\n        \"equity_curve_pattern\": \"volatile\",\n        \"flagged_metrics\": \"{position_size_volatility}\",\n        \"gain_to_pain_ratio\": 100,\n        \"last_active\": \"2026-03-15T23:59:59.999999Z\",\n        \"losing_trades\": 2086,\n        \"market_concentration_ratio\": 0.029,\n        \"markets_traded\": 3146,\n        \"max_drawdown\": 0,\n        \"max_position_pct\": 0.3048,\n        \"num_markets_traded\": 3146,\n        \"perfect_entry_count\": 1204,\n        \"perfect_exit_count\": 0,\n        \"perfect_timing_flag\": false,\n        \"perfect_timing_score\": 0.2258,\n        \"performance_by_category\": \"W3sicG5sIjogMTYxNzE3LjY4LCAidHJhZGVzIjogNjQwMCwgImNhdGVnb3J5IjogIk90aGVyIn0sIHsicG5sIjogNTgzMDguNTgsICJ0cmFkZXMiOiAyODUsICJjYXRlZ29yeSI6ICJXb3JsZCBFdmVudHMifSwgeyJwbmwiOiA0NzI1OS45OSwgInRyYWRlcyI6IDkzNSwgImNhdGVnb3J5IjogIlNwb3J0cyJ9LCB7InBubCI6IDIyNzk5LjEyLCAidHJhZGVzIjogODIsICJjYXRlZ29yeSI6ICJTY2llbmNlICYgVGVjaCJ9XQ==\",\n        \"performance_trend\": \"improving\",\n        \"position_size_consistency\": 0,\n        \"position_size_volatility_flag\": true,\n        \"profit_factor\": 1.0972,\n        \"proxy_wallet\": \"0x204f72f35326db932158cba6adff0b9a1da95e14\",\n        \"recovery_time_avg\": 0,\n        \"risk_level\": \"LOW\",\n        \"roi\": 3.8743,\n        \"sharpe_ratio\": 50,\n        \"similar_wallets_count\": 0,\n        \"single_market_dependence_flag\": false,\n        \"sortino_ratio\": null,\n        \"statistical_confidence\": 0.9966,\n        \"stddev_position_size\": 4645.09,\n        \"suspicious_timing_trades\": 0,\n        \"suspicious_win_rate_flag\": false,\n        \"sybil_risk_flag\": false,\n        \"sybil_risk_score\": 0,\n        \"timing_anomaly_flag\": false,\n        \"timing_hit_rate\": 0,\n        \"timing_z_score\": 0.61,\n        \"total_closed_positions\": 2666,\n        \"total_invested\": 7487360.92,\n        \"total_pnl\": 290085.37,\n        \"total_timed_trades\": 85719,\n        \"total_trades\": 85719,\n        \"trade_size_stdev\": 418.9442,\n        \"trade_timing_correlation_max\": 0,\n        \"ulcer_index\": 0,\n        \"win_rate\": 0.522,\n        \"win_rate_last_30d\": 0.5133,\n        \"win_rate_z_score\": -5.37,\n        \"winning_trades\": 2278,\n        \"worst_trade\": -83113.9\n      },\n      {\n        \"annualized_return\": -8.6915,\n        \"avg_position_size\": 2045.27,\n        \"best_trade\": 51771.41,\n        \"calculation_window_days\": 3,\n        \"calmar_ratio\": -86.6618,\n        \"category_diversity_score\": 0.6255,\n        \"coefficient_of_variation\": 4.0603,\n        \"combined_risk_score\": 10,\n        \"curve_smoothness\": 0.1176,\n        \"date\": \"2026-03-14T00:00:00Z\",\n        \"date_range_end\": \"2026-03-14T00:00:00Z\",\n        \"date_range_start\": \"2026-03-12T00:00:00Z\",\n        \"days_active\": 3,\n        \"dominant_market_id\": \"0x09eb95f347c8ca17d639371297175ed15f397c531e8ef13286382cda2a2595d1\",\n        \"dominant_market_pnl\": -178633.03,\n        \"drawdown_frequency\": 0.3333,\n        \"edge_decay\": null,\n        \"equity_curve_pattern\": \"volatile\",\n        \"flagged_metrics\": \"{position_size_volatility}\",\n        \"gain_to_pain_ratio\": -0.776,\n        \"last_active\": \"2026-03-14T23:59:59.999999Z\",\n        \"losing_trades\": 1452,\n        \"market_concentration_ratio\": 0.0507,\n        \"markets_traded\": 2704,\n        \"max_drawdown\": 0.1003,\n        \"max_position_pct\": 0.4194,\n        \"num_markets_traded\": 2704,\n        \"perfect_entry_count\": 772,\n        \"perfect_exit_count\": 0,\n        \"perfect_timing_flag\": false,\n        \"perfect_timing_score\": 0.172,\n        \"performance_by_category\": \"W3sicG5sIjogMjI3MzMuMjIsICJ0cmFkZXMiOiA1NiwgImNhdGVnb3J5IjogIlNjaWVuY2UgJiBUZWNoIn0sIHsicG5sIjogMTY5MzcuNDYsICJ0cmFkZXMiOiAyMTMsICJjYXRlZ29yeSI6ICJXb3JsZCBFdmVudHMifSwgeyJwbmwiOiAtODU5Mi43OSwgInRyYWRlcyI6IDUzODMsICJjYXRlZ29yeSI6ICJPdGhlciJ9LCB7InBubCI6IC00MjYxNTQuMzgsICJ0cmFkZXMiOiA4NjMsICJjYXRlZ29yeSI6ICJTcG9ydHMifV0=\",\n        \"performance_trend\": \"improving\",\n        \"position_size_consistency\": 0,\n        \"position_size_volatility_flag\": true,\n        \"profit_factor\": 0.8539,\n        \"proxy_wallet\": \"0x204f72f35326db932158cba6adff0b9a1da95e14\",\n        \"recovery_time_avg\": 0,\n        \"risk_level\": \"LOW\",\n        \"roi\": -7.1437,\n        \"sharpe_ratio\": -8.2487,\n        \"similar_wallets_count\": 0,\n        \"single_market_dependence_flag\": false,\n        \"sortino_ratio\": -7.4996,\n        \"statistical_confidence\": 0.9963,\n        \"stddev_position_size\": 4447.27,\n        \"suspicious_timing_trades\": 0,\n        \"suspicious_win_rate_flag\": false,\n        \"sybil_risk_flag\": false,\n        \"sybil_risk_score\": 0,\n        \"timing_anomaly_flag\": false,\n        \"timing_hit_rate\": 0,\n        \"timing_z_score\": 0.53,\n        \"total_closed_positions\": 2244,\n        \"total_invested\": 5530399.22,\n        \"total_pnl\": -395076.48,\n        \"total_timed_trades\": 64006,\n        \"total_trades\": 72579,\n        \"trade_size_stdev\": 350.6233,\n        \"trade_timing_correlation_max\": 0,\n        \"ulcer_index\": 5.7904,\n        \"win_rate\": 0.5131,\n        \"win_rate_last_30d\": 0.5118,\n        \"win_rate_z_score\": -5.7,\n        \"winning_trades\": 1530,\n        \"worst_trade\": -178633.03\n      }\n    ]\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Polymarket Market 360",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"agent_id\": 575,\n  \"params\": {\n    \"condition_id\": \"ALL\",\n    \"min_volume_24h\": \"0\",\n    \"min_liquidity_percentile\": \"0\",\n    \"volume_trend\": \"ALL\",\n    \"min_top1_wallet_pct\": \"0\",\n    \"max_unique_traders_7d\": \"0\"\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ]
+                },
+                "description": "# Market Quality & Structure Endpoint\n\nThis endpoint surfaces **structural insights** about Polymarket markets by combining  \nliquidity, volume dynamics, whale concentration, and participation metrics.\n\nIt is designed for traders and researchers who want to distinguish **real signal**  \nfrom **positioning, manipulation, or fragile markets**. You can pass condition_id as a parameter to get information about one specific market.\n\n---\n\n## Endpoint\n\n`GET /v1/market-quality`\n\n---\n\n## Description\n\nPrediction markets only aggregate information when:\n\n- volume is organic\n    \n- participation is diverse\n    \n- no single actor dominates pricing\n    \n\nThis endpoint allows users to filter markets based on **who is trading**, **how activity is evolving**, and **whether beliefs are actually aggregating**.\n\nAll parameters are optional and composable.\n\n---\n\n## Available Filters\n\n| Parameter | Type | Description | Example |\n| --- | --- | --- | --- |\n| `condition_id` | String | Ethereum condition ID for the market. This is optional. If you don't pass it, you get insights about all markets ranked by current_volume_24h in desc order. | `\"0xb0fb3465776819e046055164c6fc355e9d3d7da36cd7a2ef7c7658791784e97d\"` |\n| `min_volume_24h` | String (numeric) | Minimum 24-hour trading volume required for a market to be included. Use this to remove low-activity or noise markets. | `\"50000\"` |\n| `min_liquidity_percentile` | String (numeric, 0–100) | Minimum liquidity percentile relative to all active markets. Higher values indicate deeper books and better exit quality. | `\"70\"` |\n| `volume_trend` | String (enum) | Filters markets by recent activity momentum. Allowed values: `Spiking`, `Normal`, `Declining`, `Dying Interest`, `No Trades`, `ALL`. | `\"Spiking\"` |\n| `min_top1_wallet_pct` | String (numeric, 0–100) | Minimum percentage of total exposure controlled by the largest wallet. Higher values may indicate whale dominance and potential fragility. | `\"60\"` |\n| `max_unique_traders_7d` | String (numeric) | Maximum number of unique traders over the last 7 days. Useful for detecting low-participation or weak-consensus markets. | `\"10\"` |\n\n## Response Fields\n\n| Field | Type | Description |\n| --- | --- | --- |\n| `snapshot_time` | String (ISO 8601) | Timestamp of the data snapshot |\n| `condition_id` | String | Unique market identifier |\n| `slug` | String | Market slug |\n| `question` | String | Market question |\n| `end_date` | String (ISO 8601) | Market resolution date |\n| `market_active` | Boolean | Market is currently active |\n| `market_closed` | Boolean | Market is closed |\n| `current_volume_24h` | String (Decimal) | Volume traded in last 24 hours |\n| `current_volume_7d` | String (Decimal) | Volume traded in last 7 days |\n| `liquidity_percentile` | String (Decimal) | Relative liquidity ranking (e.g., 0–1 or 0–100) |\n| `liquidity_tier` | String | Liquidity category (e.g., Low / Medium / High) |\n| `volume_trend` | String | Activity trend classification (e.g., up / flat / down) |\n| `top1_wallet_pct` | String (Decimal) | % exposure controlled by top wallet |\n| `top3_wallet_pct` | String (Decimal) | % exposure controlled by top 3 wallets |\n| `whale_control_flag` | Boolean | TRUE if whale dominance detected |\n| `unique_traders_7d` | Integer | Distinct traders over last 7 days |\n| `trades_per_hour_avg` | String (Decimal) | Average hourly trade count |\n| `peak_hour_trades` | Integer | Maximum trades in a single hour |\n| `trade_concentration_flag` | Boolean | TRUE if trading is highly concentrated |\n| `top10_wallet_pct` | String (Decimal) | % exposure controlled by top 10 wallets |\n| `volume_ratio_24h_to_7d` | String (Decimal) | Ratio of 24h volume to 7d volume (higher = spiking activity) |\n| `liquidity_risk_flag` | Boolean | TRUE if liquidity is dangerously thin |\n| `squeeze_risk_flag` | Boolean | TRUE if conditions suggest a potential squeeze |\n| `volume_collapse_risk_flag` | Boolean | TRUE if volume is collapsing relative to recent history |\n| `net_pnl` | String (Decimal) | Net PnL across all traders on this market |\n| `yes_avg_pnl` | String (Decimal) | Average PnL for Yes-side traders |\n| `no_avg_pnl` | String (Decimal) | Average PnL for No-side traders |\n| `profit_loss_ratio` | String (Decimal) | Ratio of winning to losing traders |\n| `winning_side` | String | Currently profitable side (`Yes` or `No`) |\n| `created_at` | String (ISO 8601) | Record creation timestamp |\n| `updated_at` | String (ISO 8601) | Last update timestamp |\n\n---\n**agent_id:** `575`"
+              },
+              "response": [
+                {
+                  "name": "Example Response",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"agent_id\": 575,\n  \"params\": {\n    \"condition_id\": \"ALL\",\n    \"min_volume_24h\": \"0\",\n    \"min_liquidity_percentile\": \"0\",\n    \"volume_trend\": \"ALL\",\n    \"min_top1_wallet_pct\": \"0\",\n    \"max_unique_traders_7d\": \"0\"\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"timestamp\": \"\",\n  \"params\": {\n    \"condition_id\": \"ALL\",\n    \"max_unique_traders_7d\": \"0\",\n    \"min_liquidity_percentile\": \"0\",\n    \"min_top1_wallet_pct\": \"0\",\n    \"min_volume_24h\": \"0\",\n    \"volume_trend\": \"ALL\"\n  },\n  \"pagination\": {\n    \"limit\": 200,\n    \"offset\": 0,\n    \"has_more\": true\n  },\n  \"data\": {\n    \"results\": [\n      {\n        \"condition_id\": \"0x24fb7c2d95c93a68018e6c4a90d88043bb67d32fd1454924cef8ebdd550228f3\",\n        \"created_at\": \"2026-02-09T16:53:53.025942Z\",\n        \"current_volume_24h\": \"44646247.155082\",\n        \"current_volume_7d\": \"116971972.905561\",\n        \"end_date\": \"2026-03-31T00:00:00Z\",\n        \"liquidity_percentile\": \"100.00\",\n        \"liquidity_risk_flag\": false,\n        \"liquidity_tier\": \"Top 5%\",\n        \"market_active\": true,\n        \"market_closed\": false,\n        \"net_pnl\": \"102441.064396\",\n        \"no_avg_pnl\": \"-13.643443\",\n        \"peak_hour_trades\": 391,\n        \"profit_loss_ratio\": \"2.43\",\n        \"question\": \"Will Israel launch a major ground offensive in Lebanon by March 31?\",\n        \"slug\": \"will-israel-launch-a-major-ground-offensive-in-lebanon-by-march-31\",\n        \"snapshot_time\": \"2026-03-25T18:00:00.010272Z\",\n        \"squeeze_risk_flag\": false,\n        \"top10_wallet_pct\": \"65.45\",\n        \"top1_wallet_pct\": \"18.28\",\n        \"top3_wallet_pct\": \"36.24\",\n        \"trade_concentration_flag\": false,\n        \"trades_per_hour_avg\": \"213.08\",\n        \"unique_traders_7d\": 4941,\n        \"updated_at\": \"2026-03-25T18:00:00.010272Z\",\n        \"volume_collapse_risk_flag\": false,\n        \"volume_ratio_24h_to_7d\": \"267.18\",\n        \"volume_trend\": \"Spiking\",\n        \"whale_control_flag\": false,\n        \"winning_side\": \"Yes\",\n        \"yes_avg_pnl\": \"44.593246\"\n      }\n    ]\n  },\n  \"request_id\": \"\"\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Kalshi",
+          "item": [
+            {
+              "name": "Kalshi Markets",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"agent_id\": 565,\n  \"params\": {\n    \"ticker\": \"KXSOL15M-26MAR180800-00\",\n    \"event_ticker\": \"KXSOL15M-26MAR180800\",\n    \"title\": \"SOL price\",\n    \"status\": \"finalized\",\n    \"close_time_min\": \"1773589812\",\n    \"close_time_max\": \"1774021812\"\n  },\n  \"pagination\": {\n    \"limit\": 10,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ]
+                },
+                "description": "Search markets on Kalshi using different filters including ticker, status, volume, and etc.\n\n### Available Filters\n\n| Parameter | Type | Description | Example |\n| --- | --- | --- | --- |\n| `ticker` | String | Value of market ticker. This is an exact match. | `\"KXUFCFIGHT-25OCT25ASPGAN-ASP\"` |\n| `event_ticker` | String | Value of market event ticker. This is an exact match. | `\"KXUFCFIGHT-25OCT25ASPGAN\"` |\n| `title` | String | Search over market title. | `\"MMA\"` |\n| `status` | String | Value of market status. This is an exact match. Possible values are: `\"finalized\"` and `\"active\"` | `\"finalized\"` |\n| `close_time_min` | String (Unix timestamp) | Filter markets in which the close time is after this timestamp (inclusive). | `\"1326484980\"` |\n| `close_time_max` | String (Unix timestamp) | Filter markets in which the close time is before this timestamp (inclusive). | `\"2209492980\"` |\n\n### Response Fields\n\n| Field | Type | Description |\n| --- | --- | --- |\n| `close_time` | String (ISO 8601) | Timestamp when the market was closed to trading |\n| `created_time` | String (ISO 8601) | Timestamp when the market was created |\n| `event_ticker` | String | event ticker |\n| `expiration_time` | String (ISO 8601) | Timestamp when the market expires and is no longer valid |\n| `last_price` | Integer | Last traded price of the market |\n| `open_time` | String (ISO 8601) | Timestamp when the market opened for trading |\n| `status` | String | Current market status (e.g., `active`, `finalized`) |\n| `ticker` | String | Ticker for this specific market |\n| `title` | String | Market question describing the event and outcome being traded |\n| `volume` | Integer | Total trading volume for the market |\n| `volume_24h` | Integer | Trading volume in the last 24 hours |\n| `result` | String | Final result (outcome) of this market |\n\n---\n**agent_id:** `565`"
+              },
+              "response": [
+                {
+                  "name": "Example Response",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"agent_id\": 565,\n  \"params\": {\n    \"ticker\": \"KXSOL15M-26MAR180800-00\",\n    \"event_ticker\": \"KXSOL15M-26MAR180800\",\n    \"title\": \"SOL price\",\n    \"status\": \"finalized\",\n    \"close_time_min\": \"1773589812\",\n    \"close_time_max\": \"1774021812\"\n  },\n  \"pagination\": {\n    \"limit\": 10,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"timestamp\": \"\",\n  \"params\": {\n    \"close_time_max\": \"1774021812\",\n    \"close_time_min\": \"1773589812\",\n    \"event_ticker\": \"KXSOL15M-26MAR180800\",\n    \"status\": \"finalized\",\n    \"ticker\": \"KXSOL15M-26MAR180800-00\",\n    \"title\": \"SOL price\"\n  },\n  \"pagination\": {\n    \"limit\": 10,\n    \"offset\": 0,\n    \"has_more\": false\n  },\n  \"data\": {\n    \"results\": [\n      {\n        \"close_time\": \"2026-03-18T12:00:00Z\",\n        \"created_time\": \"2026-03-18T00:01:21.613032Z\",\n        \"event_ticker\": \"KXSOL15M-26MAR180800\",\n        \"expiration_time\": \"2026-03-25T12:00:00Z\",\n        \"last_price\": 0.8,\n        \"open_time\": \"2026-03-18T11:45:00Z\",\n        \"result\": \"no\",\n        \"status\": \"finalized\",\n        \"ticker\": \"KXSOL15M-26MAR180800-00\",\n        \"title\": \"SOL price up in next 15 mins?\",\n        \"volume\": 4422,\n        \"volume_24h\": 4422\n      }\n    ]\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Kalshi Trades",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"agent_id\": 573,\n  \"params\": {\n    \"ticker\": \"KXSOL15M-26MAR180730-30\",\n    \"start_time\": \"1773589812\",\n    \"end_time\": \"1774021812\"\n  },\n  \"pagination\": {\n    \"limit\": 10,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ]
+                },
+                "description": "Search trades on Kalshi using different filters including ticker and created time.\n\n### Available Filters\n\n| Parameter | Type | Description | Example |\n| --- | --- | --- | --- |\n| `ticker` | String | Value of market ticker. This is an exact match. | `\"KXBTC15M-26FEB030730-30\"` |\n| `start_time` | String (Unix timestamp) | Filter trades in which the created time is after this timestamp (inclusive). | `\"1770121317\"` |\n| `end_time` | String (Unix timestamp) | Filter trades in which the created time is before this timestamp (inclusive). | `\"1770121748\"` |\n\n### Response Fields\n\n| Field | Type | Description |\n| --- | --- | --- |\n| `count` | Integer | Number of shares/contracts traded in this transaction |\n| `created_time` | String (ISO 8601) | Timestamp when the trade was executed |\n| `no_price` | Integer | Price of the **No** outcome at the time of the trade |\n| `taker_side` | String | Side taken by the taker in the trade (`yes` or `no`) |\n| `ticker` | String | Ticker symbol identifying the market outcome traded |\n| `trade_id` | String (UUID) | Unique identifier for the trade |\n| `yes_price` | Integer | Price of the **Yes** outcome at the time of the trade (typically in cents, 0–100) |\n\n---\n**agent_id:** `573`"
+              },
+              "response": [
+                {
+                  "name": "Example Response",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"agent_id\": 573,\n  \"params\": {\n    \"ticker\": \"KXSOL15M-26MAR180730-30\",\n    \"start_time\": \"1773589812\",\n    \"end_time\": \"1774021812\"\n  },\n  \"pagination\": {\n    \"limit\": 10,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"timestamp\": \"\",\n  \"params\": {\n    \"end_time\": \"1774021812\",\n    \"start_time\": \"1773589812\",\n    \"ticker\": \"KXSOL15M-26MAR180730-30\"\n  },\n  \"pagination\": {\n    \"limit\": 10,\n    \"offset\": 0,\n    \"has_more\": true\n  },\n  \"data\": {\n    \"results\": [\n      {\n        \"count\": 9,\n        \"created_time\": \"2026-03-18T11:29:25.354888Z\",\n        \"no_price\": 99.9,\n        \"taker_side\": \"yes\",\n        \"ticker\": \"KXSOL15M-26MAR180730-30\",\n        \"trade_id\": \"cba52037-21c4-6b04-6544-a2be4124d98e\",\n        \"yes_price\": 0.1\n      },\n      {\n        \"count\": 200,\n        \"created_time\": \"2026-03-18T11:29:23.814603Z\",\n        \"no_price\": 99.9,\n        \"taker_side\": \"no\",\n        \"ticker\": \"KXSOL15M-26MAR180730-30\",\n        \"trade_id\": \"4143238d-eb74-75c4-3607-d1b2ea1f0abc\",\n        \"yes_price\": 0.1\n      }\n    ]\n  }\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Social Intelligence",
+          "item": [
+            {
+              "name": "Social Pulse",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"agent_id\": 585,\n  \"params\": {\n    \"keywords\": \"{NHL,hockey,Stanley Cup}\",\n    \"hours_back\": \"12\"\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ]
+                },
+                "description": "## Social Pulse\n\nRetrieves a parameterized set of social media posts (tweets) matching specified keywords within a given time window. This endpoint leverages a semantic retrieval agent to surface trending, high-signal content based on the provided search parameters.\n\n---\n\n## Authentication\n\nAll requests must include a Bearer token in the `Authorization` header.\n\n```\nAuthorization: Bearer {{cookToken}}\n\n ```\n\nEnsure `cookToken` is set in your active environment before sending the request.\n\n---\n\n## Request Body\n\n**Content-Type:** `application/json`\n\n| Field | Type | Required | Description |\n| --- | --- | --- | --- |\n| `agent_id` | integer | ✅ | The ID of the retrieval agent to use. Example: `585` |\n| `params` | object | ✅ | Query parameters for filtering results |\n| `params.keywords` | string | ✅ | Comma-separated keywords wrapped in curly braces. Example: `{Trump,election,MAGA}` |\n| `params.hours_back` | string | ✅ | Number of hours to look back for posts. Example: `\"12\"` |\n| `formatter_config` | object | ✅ | Controls the format of the returned data |\n| `formatter_config.format_type` | string | ✅ | Output format type. Use `\"raw\"` for unprocessed results |\n\n**Example Request Body:**\n\n``` json\n{\n  \"agent_id\": 585,\n  \"params\": {\n    \"keywords\": \"{Trump,election,MAGA}\",\n    \"hours_back\": \"12\"\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}\n\n ```\n\n---\n\n## Response Fields (200 OK)\n\n### Top-Level Fields\n\n| Field | Type | Description |\n| --- | --- | --- |\n| `timestamp` | string | Timestamp of the response (may be empty) |\n| `params` | object | Echo of the query parameters used |\n| `pagination` | object | Pagination metadata for the result set |\n| `data.results` | array | List of matching social media posts |\n\n### `pagination` Object\n\n| Field | Type | Description |\n| --- | --- | --- |\n| `limit` | integer | Maximum number of results returned (default: `200`) |\n| `offset` | integer | Offset for paginated results |\n| `has_more` | boolean | Whether additional results are available beyond this page |\n\n### `data.results[]` — Individual Post Object\n\n| Field | Type | Description |\n| --- | --- | --- |\n| `id` | integer | Unique identifier of the post |\n| `content` | string | Full text content of the tweet |\n| `username` | string | Twitter/X handle of the author |\n| `url` | string | Direct URL to the post on X (Twitter) |\n| `created_on` | string (ISO 8601) | Timestamp when the post was created |\n| `like_count` | integer | Number of likes on the post |\n| `retweet_count` | integer | Number of retweets |\n| `reply_count` | integer | Number of replies |\n| `quote_count` | integer | Number of quote tweets |\n| `tweet_count` | integer | Total tweet volume associated with the keyword cluster |\n| `acceleration` | string | Rate of growth in social activity for the keyword cluster |\n| `author_diversity_pct` | string | Percentage of unique authors contributing to the trend |\n| `pct_last_1h` | string | Percentage of total activity occurring in the last 1 hour |\n| `pct_last_6h` | string | Percentage of total activity occurring in the last 6 hours |\n\n---\n\n## Notes & Usage Tips\n\n- **Keywords format:** Keywords must be passed as a comma-separated list enclosed in curly braces, e.g., `{Bitcoin,crypto,BTC}`. Do not add spaces between keywords.\n    \n- **`hours_back`** is passed as a string (e.g., `\"12\"`), not an integer.\n    \n- **`agent_id`** determines which semantic retrieval agent processes the query. Different agent IDs may be configured for different data domains (e.g., crypto, politics, finance).\n    \n- **Pagination:** The default `limit` is `200`. If `has_more` is `true`, increment the `offset` to retrieve the next page of results.\n    \n- **`acceleration`** **and diversity metrics** can be used to identify rapidly trending topics with broad author participation — useful signals for gauging organic vs. coordinated activity.\n\n---\n**agent_id:** `585`"
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sport Intelligence API",
+      "description": "Sport-focused prediction market intelligence — 13 tools and 4 composite workflows covering sport leaderboard, wallet profiling, smart money tracking, market quality, PnL analysis, closing line value, price jumps, trades, batch scanning, and raw market data.",
+      "item": [
+        {
+          "name": "Bettor Analytics",
+          "item": [
+            {
+              "name": "Sport H-Score Leaderboard",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"agent_id\": 595,\n  \"params\": {\n    \"min_roi\": \"0\",\n    \"min_win_rate\": \"0.45\",\n    \"max_win_rate\": \"0.95\",\n    \"min_trades\": \"50\",\n    \"max_trades\": \"100000\",\n    \"min_pnl\": \"5000\",\n    \"sort_by\": \"sport_h_score\"\n  },\n  \"pagination\": {\n    \"limit\": 50,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ]
+                },
+                "description": "Ranks Polymarket wallets by their proven edge in sports prediction markets using a proprietary AI model trained specifically on sport markets — with granularity across NBA, NFL, EPL, Champions League, La Liga, MLB, NHL, Tennis, College Basketball, and more.\n\nEach wallet receives a Sport H-Score between 0 and 100, powered by 26 features across multiple time windows including league-specific PnL, risk-adjusted returns (Sortino, Calmar), capital deployment patterns, and win rate consistency. Sybil wallets, suspicious patterns, and high-risk accounts are automatically filtered out.\n\nWallets are tiered as Elite, Sharp, Solid, or Emerging based on their relative standing. For sportsbooks and trading desks, this is the definitive ranking of the sharpest sports bettors on Polymarket — real capital, real markets, real edge.\n\n### Available Filters\n\n| Parameter | Type | Description | Example |\n| --- | --- | --- | --- |\n| `min_roi` | String | Minimum ROI threshold | `\"0\"` |\n| `min_win_rate` | String | Minimum win rate (0-1) | `\"0.45\"` |\n| `max_win_rate` | String | Maximum win rate (0-1) | `\"0.95\"` |\n| `min_trades` | String | Minimum number of trades | `\"50\"` |\n| `max_trades` | String | Maximum number of trades | `\"100000\"` |\n| `min_pnl` | String | Minimum PnL in USD | `\"5000\"` |\n| `sort_by` | String | Sort metric. Default: `sport_h_score`. Options: `sport_h_score`, `sports_pnl_15d`, `win_rate_pct_15d`, `sports_trades_15d` | `\"sport_h_score\"` |\n\n### Response Fields\n\n| Field | Type | Description |\n| --- | --- | --- |\n| `leaderboard_rank` | Integer | Rank by Sport H-Score |\n| `wallet` | String | Wallet address |\n| `sport_h_score` | String (Decimal) | Sport-specific Heisenberg Score (0-100) |\n| `tier` | String | `Elite`, `Sharp`, `Solid`, or `Emerging` |\n| `trajectory` | String | `improving`, `stable`, or `declining` |\n| `sports_pnl_15d` | String (Decimal) | 15-day sports PnL in USD |\n| `total_pnl_15d` | String (Decimal) | 15-day total PnL (all markets) |\n| `sports_trades_15d` | String | Number of sports trades in 15 days |\n| `win_rate_pct_15d` | String (Decimal) | 15-day win rate % |\n| `win_rate_pct_7d` | String (Decimal) | 7-day win rate % |\n| `total_invested_7d` | String (Decimal) | Total capital invested in last 7 days |\n| `sortino_ratio_15d` | String (Decimal) | 15-day Sortino ratio (risk-adjusted return) |\n| `sport_tags` | String | Comma-separated list of sport categories the wallet has traded (e.g. \"Sports / Soccer / EPL\", \"Sports / Baseball / MLB\") |\n\n---\n**agent_id:** `595`"
+              },
+              "response": [
+                {
+                  "name": "Example Response",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"agent_id\": 595,\n  \"params\": {\n    \"min_roi\": \"0\",\n    \"min_win_rate\": \"0.45\",\n    \"max_win_rate\": \"0.95\",\n    \"min_trades\": \"50\",\n    \"max_trades\": \"100000\",\n    \"min_pnl\": \"5000\",\n    \"sort_by\": \"sport_h_score\"\n  },\n  \"pagination\": {\n    \"limit\": 50,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"timestamp\": \"\",\n  \"params\": {\n    \"max_trades\": \"100000\",\n    \"max_win_rate\": \"0.95\",\n    \"min_pnl\": \"5000\",\n    \"min_roi\": \"0\",\n    \"min_trades\": \"50\",\n    \"min_win_rate\": \"0.45\",\n    \"sort_by\": \"sport_h_score\"\n  },\n  \"pagination\": {\n    \"limit\": 50,\n    \"offset\": 0,\n    \"has_more\": true\n  },\n  \"data\": {\n    \"results\": [\n      {\n        \"leaderboard_rank\": 1,\n        \"wallet\": \"0x37c1874a60d348903594a96703e0507c518fc53a\",\n        \"sport_h_score\": \"85.925\",\n        \"tier\": \"Elite\",\n        \"trajectory\": \"stable\",\n        \"sports_pnl_15d\": \"1632629.90\",\n        \"total_pnl_15d\": \"1632629.90\",\n        \"sports_trades_15d\": \"43518\",\n        \"win_rate_pct_15d\": \"51.1\",\n        \"win_rate_pct_7d\": \"51.6\",\n        \"total_invested_7d\": \"13910801.35\",\n        \"sortino_ratio_15d\": \"0.40\",\n        \"sport_tags\": \"{\\\"Sports / Soccer\\\",\\\"Sports / Soccer / EPL\\\",\\\"Sports / Baseball\\\",\\\"Sports / Soccer / Champions League\\\",\\\"Sports / Soccer / Bundesliga\\\",\\\"Sports / Combat Sports\\\",\\\"Sports / Tennis\\\",\\\"Sports / Baseball / MLB\\\"}\"\n      },\n      {\n        \"leaderboard_rank\": 2,\n        \"wallet\": \"0x8f037a2e4fd49d11267f4ab874ab7ba745ac64d6\",\n        \"sport_h_score\": \"85.098\",\n        \"tier\": \"Elite\",\n        \"trajectory\": \"stable\",\n        \"sports_pnl_15d\": \"967185.76\",\n        \"total_pnl_15d\": \"952216.67\",\n        \"sports_trades_15d\": \"9380\",\n        \"win_rate_pct_15d\": \"53.8\",\n        \"win_rate_pct_7d\": \"56.2\",\n        \"total_invested_7d\": \"2613434.35\",\n        \"sortino_ratio_15d\": \"0.91\",\n        \"sport_tags\": \"{\\\"Sports / Soccer\\\",\\\"Sports / Soccer / EPL\\\",\\\"Sports / Baseball\\\",\\\"Sports / Soccer / Champions League\\\",\\\"Sports / Soccer / Bundesliga\\\",\\\"Sports / Combat Sports\\\",\\\"Sports / Tennis\\\",\\\"Sports / Baseball / MLB\\\"}\"\n      }\n    ]\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Sport Wallet 360",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"agent_id\": 599,\n  \"params\": {\n    \"proxy_wallet\": \"0x37c1874a60d348903594a96703e0507c518fc53a\",\n    \"window_days\": \"15\",\n    \"sport\": \"Sports\"\n  },\n  \"pagination\": {\n    \"limit\": 20,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ]
+                },
+                "description": "Comprehensive wallet profile combining 60+ risk, behavioral, and performance metrics with sport-specific breakdowns. Includes sybil flags, timing anomaly detection, Sharpe/Sortino/Calmar ratios, equity curve pattern, and combined risk scoring. Sport PnL, ROI, win rate, and trade counts are broken out by category.\n\nFor sportsbooks and trading desks, this is the definitive wallet risk and performance card — you get the full picture of a bettor's edge, consistency, risk profile, and sport specialization in a single call.\n\n### Available Filters\n\n| Parameter | Type | Description | Example |\n| --- | --- | --- | --- |\n| `proxy_wallet` | String | Wallet address to profile. Required. | `\"0x37c1874a60d348903594a96703e0507c518fc53a\"` |\n| `window_days` | String | Lookback window in days. Options: `1`, `3`, `7`, `15` | `\"15\"` |\n| `sport` | String | Sport filter — `Sports` for all, or leaf name like `NBA`, `NFL`, `EPL` | `\"Sports\"` |\n\n### Response Fields\n\n| Field | Type | Description |\n| --- | --- | --- |\n| `proxy_wallet` | String | Wallet address |\n| `sport` | String | Sport category path (e.g. \"Sports / Basketball / NBA\") |\n| `calculation_window_days` | Integer | Lookback window used |\n| `date` | String (ISO 8601) | Snapshot date |\n| `days_active` | Integer | Number of active trading days in window |\n| `markets_traded` | Integer | Total markets traded in window |\n| `overall_pnl` | Number | Total PnL across all markets (USD) |\n| `overall_roi` | Number | Overall ROI % |\n| `overall_trades` | Integer | Total trade count |\n| `overall_win_rate` | Number | Overall win rate (0-1) |\n| `sport_pnl` | Number | PnL in the filtered sport (USD) |\n| `sport_roi` | Number | ROI % in the filtered sport |\n| `sport_trades` | Integer | Trade count in the filtered sport |\n| `sport_win_rate` | Number | Win rate in the filtered sport (0-1) |\n| `sport_wins` | Integer | Winning trades in the sport |\n| `sport_losses` | Integer | Losing trades in the sport |\n| `sport_invested` | Number | Capital invested in the sport (USD) |\n| `sport_buy_trades` | Integer | Buy trades in the sport |\n| `sport_sell_trades` | Integer | Sell trades in the sport |\n| `sharpe_ratio` | Number | Sharpe ratio (risk-adjusted return) |\n| `sortino_ratio` | Number | Sortino ratio (downside risk-adjusted) |\n| `calmar_ratio` | Number | Calmar ratio (return vs max drawdown) |\n| `max_drawdown` | Number | Maximum drawdown % |\n| `annualized_return` | Number | Annualized return |\n| `profit_factor` | Number | Gross profit / gross loss |\n| `gain_to_pain_ratio` | Number | Net gain / total pain |\n| `ulcer_index` | Number | Ulcer index (downside volatility) |\n| `equity_curve_pattern` | String | `volatile`, `steady_up`, `steady_down`, etc. |\n| `performance_trend` | String | `improving`, `stable`, or `declining` |\n| `risk_level` | String | `LOW`, `MEDIUM`, or `HIGH` |\n| `combined_risk_score` | Integer | Combined risk score (0-100) |\n| `statistical_confidence` | Number | Statistical confidence level (0-1) |\n| `sybil_risk_flag` | Boolean | Whether wallet is flagged as sybil |\n| `sybil_risk_score` | Integer | Sybil risk score (0-100) |\n| `timing_anomaly_flag` | Boolean | Whether timing anomalies detected |\n| `perfect_timing_flag` | Boolean | Whether suspiciously perfect timing |\n| `suspicious_win_rate_flag` | Boolean | Whether win rate is suspiciously high |\n| `position_size_volatility_flag` | Boolean | Whether position sizing is erratic |\n| `flagged_metrics` | String | Set of flagged metric names |\n\n### Tips for Best Results\n\n- Use `window_days: \"15\"` for the most complete picture; shorter windows are useful for detecting recent streaks\n- The response includes hierarchical sport categories — both aggregate (e.g. \"Sports / Basketball\") and specific (e.g. \"Sports / Basketball / NBA\")\n- Compare `sport_roi` across sports to identify a wallet's true specialization\n- A low `sybil_risk_score` combined with high `statistical_confidence` indicates a trustworthy track record\n- Check `equity_curve_pattern` and `performance_trend` together to assess consistency\n\n---\n**agent_id:** `599`"
+              },
+              "response": [
+                {
+                  "name": "Example Response",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"agent_id\": 599,\n  \"params\": {\n    \"proxy_wallet\": \"0x37c1874a60d348903594a96703e0507c518fc53a\",\n    \"window_days\": \"15\",\n    \"sport\": \"Sports\"\n  },\n  \"pagination\": {\n    \"limit\": 20,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"timestamp\": \"\",\n  \"params\": {\n    \"proxy_wallet\": \"0x37c1874a60d348903594a96703e0507c518fc53a\",\n    \"sport\": \"Sports\",\n    \"window_days\": \"15\"\n  },\n  \"pagination\": {\n    \"limit\": 20,\n    \"offset\": 0,\n    \"has_more\": true\n  },\n  \"data\": {\n    \"results\": [\n      {\n        \"annualized_return\": -1.7335,\n        \"calculation_window_days\": 15,\n        \"calmar_ratio\": -0.785,\n        \"combined_risk_score\": 10,\n        \"date\": \"2026-04-10T00:00:00Z\",\n        \"date_range_end\": \"2026-04-10T00:00:00Z\",\n        \"date_range_start\": \"2026-03-27T00:00:00Z\",\n        \"days_active\": 15,\n        \"equity_curve_pattern\": \"volatile\",\n        \"flagged_metrics\": \"{position_size_volatility}\",\n        \"gain_to_pain_ratio\": -0.539,\n        \"last_active\": \"2026-04-10T23:59:59.999999Z\",\n        \"markets_traded\": 1825,\n        \"max_drawdown\": 45.6418,\n        \"overall_pnl\": -1425473.51,\n        \"overall_roi\": -7.1241,\n        \"overall_trades\": 34878,\n        \"overall_win_rate\": 0.5053,\n        \"perfect_timing_flag\": false,\n        \"performance_trend\": \"improving\",\n        \"position_size_volatility_flag\": true,\n        \"profit_factor\": 0.8712,\n        \"proxy_wallet\": \"0x37c1874a60d348903594a96703e0507c518fc53a\",\n        \"risk_level\": \"LOW\",\n        \"sharpe_ratio\": -0.3002,\n        \"sortino_ratio\": -0.3325,\n        \"sport\": \"Sports / Basketball / NBA\",\n        \"sport_buy_trades\": 13316,\n        \"sport_invested\": 6969336.14,\n        \"sport_losses\": 447,\n        \"sport_pnl\": 1088341.49,\n        \"sport_roi\": 15.6161,\n        \"sport_sell_trades\": 0,\n        \"sport_trades\": 13316,\n        \"sport_win_rate\": 0.4897,\n        \"sport_wins\": 429,\n        \"statistical_confidence\": 0.9946,\n        \"suspicious_win_rate_flag\": false,\n        \"sybil_risk_flag\": false,\n        \"sybil_risk_score\": 0,\n        \"timing_anomaly_flag\": false,\n        \"ulcer_index\": 32.9006\n      },\n      {\n        \"annualized_return\": -1.7335,\n        \"calculation_window_days\": 15,\n        \"calmar_ratio\": -0.785,\n        \"combined_risk_score\": 10,\n        \"date\": \"2026-04-10T00:00:00Z\",\n        \"date_range_end\": \"2026-04-10T00:00:00Z\",\n        \"date_range_start\": \"2026-03-27T00:00:00Z\",\n        \"days_active\": 15,\n        \"equity_curve_pattern\": \"volatile\",\n        \"flagged_metrics\": \"{position_size_volatility}\",\n        \"gain_to_pain_ratio\": -0.539,\n        \"last_active\": \"2026-04-10T23:59:59.999999Z\",\n        \"markets_traded\": 1825,\n        \"max_drawdown\": 45.6418,\n        \"overall_pnl\": -1425473.51,\n        \"overall_roi\": -7.1241,\n        \"overall_trades\": 34878,\n        \"overall_win_rate\": 0.5053,\n        \"perfect_timing_flag\": false,\n        \"performance_trend\": \"improving\",\n        \"position_size_volatility_flag\": true,\n        \"profit_factor\": 0.8712,\n        \"proxy_wallet\": \"0x37c1874a60d348903594a96703e0507c518fc53a\",\n        \"risk_level\": \"LOW\",\n        \"sharpe_ratio\": -0.3002,\n        \"sortino_ratio\": -0.3325,\n        \"sport\": \"Sports / Soccer / Ligue 1\",\n        \"sport_buy_trades\": 452,\n        \"sport_invested\": 492346.01,\n        \"sport_losses\": 8,\n        \"sport_pnl\": 629871.96,\n        \"sport_roi\": 127.9328,\n        \"sport_sell_trades\": 0,\n        \"sport_trades\": 452,\n        \"sport_win_rate\": 0.4286,\n        \"sport_wins\": 6,\n        \"statistical_confidence\": 0.9946,\n        \"suspicious_win_rate_flag\": false,\n        \"sybil_risk_flag\": false,\n        \"sybil_risk_score\": 0,\n        \"timing_anomaly_flag\": false,\n        \"ulcer_index\": 32.9006\n      }\n    ]\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Sport PnL",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"agent_id\": 601,\n  \"params\": {\n    \"wallet\": \"0x37c1874a60d348903594a96703e0507c518fc53a\",\n    \"granularity\": \"1d\",\n    \"start_time\": \"2026-03-01\",\n    \"end_time\": \"2026-04-10\",\n    \"sport\": \"Sports\",\n    \"condition_id\": \"ALL\"\n  },\n  \"pagination\": {\n    \"limit\": 50,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ]
+                },
+                "description": "Realized PnL for a wallet over time, filtered by sport. Shows the most specific sport tag per market (e.g. NBA, not just Basketball) with no double-counting across hierarchy levels.\n\nUse this to track a bettor's profit trajectory over days, weeks, or months — broken down by sport category. Pair with Sport Wallet 360 for the full wallet evaluation.\n\n### Available Filters\n\n| Parameter | Type | Description | Example |\n| --- | --- | --- | --- |\n| `wallet` | String | Wallet address. Required. | `\"0x37c1874a60d348903594a96703e0507c518fc53a\"` |\n| `granularity` | String | Aggregation period. Options: `1d`, `3d`, `1w`, `1m`, `all` | `\"1d\"` |\n| `start_time` | String | Start date as `YYYY-MM-DD`. Default: 30 days ago. | `\"2026-03-01\"` |\n| `end_time` | String | End date as `YYYY-MM-DD`. Default: today. | `\"2026-04-10\"` |\n| `sport` | String | Sport filter — `Sports` for all, or leaf name like `NBA`, `NFL` | `\"Sports\"` |\n| `condition_id` | String | Filter to specific market or `ALL` | `\"ALL\"` |\n\n### Response Fields\n\n| Field | Type | Description |\n| --- | --- | --- |\n| `wallet` | String | Wallet address |\n| `period_start` | String (ISO 8601) | Start of the aggregation period |\n| `period_end` | String (ISO 8601) | End of the aggregation period |\n| `sport` | String | Sport category path |\n| `realized_pnl` | String (Decimal) | Realized PnL in USD for the period |\n| `trade_count` | Integer | Number of trades in the period |\n| `win_count` | Integer | Number of winning trades |\n| `loss_count` | Integer | Number of losing trades |\n| `volume` | String (Decimal) | Total volume traded in USD |\n\n### Tips for Best Results\n\n- Use `granularity: \"1d\"` with a 30-day window for daily PnL curves\n- Compare sport-specific PnL to overall PnL to identify where edge comes from\n- Use `condition_id` to isolate PnL on a single market for post-game analysis\n\n---\n**agent_id:** `601`"
+              },
+              "response": [
+                {
+                  "name": "Example Response",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"agent_id\": 601,\n  \"params\": {\n    \"wallet\": \"0x37c1874a60d348903594a96703e0507c518fc53a\",\n    \"granularity\": \"1d\",\n    \"start_time\": \"2026-03-01\",\n    \"end_time\": \"2026-04-10\",\n    \"sport\": \"Sports\",\n    \"condition_id\": \"ALL\"\n  },\n  \"pagination\": {\n    \"limit\": 50,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"timestamp\": \"\",\n  \"params\": {\n    \"wallet\": \"0x37c1874a60d348903594a96703e0507c518fc53a\",\n    \"granularity\": \"1d\",\n    \"start_time\": \"2026-03-01\",\n    \"end_time\": \"2026-04-10\",\n    \"sport\": \"Sports\",\n    \"condition_id\": \"ALL\"\n  },\n  \"pagination\": {\n    \"limit\": 50,\n    \"offset\": 0,\n    \"has_more\": true\n  },\n  \"data\": {\n    \"results\": [\n      {\n        \"wallet\": \"0x37c1874a60d348903594a96703e0507c518fc53a\",\n        \"period_start\": \"2026-04-09T00:00:00Z\",\n        \"period_end\": \"2026-04-10T00:00:00Z\",\n        \"sport\": \"Sports / Basketball / NBA\",\n        \"realized_pnl\": \"48231.55\",\n        \"trade_count\": 892,\n        \"win_count\": 31,\n        \"loss_count\": 28,\n        \"volume\": \"412890.31\"\n      },\n      {\n        \"wallet\": \"0x37c1874a60d348903594a96703e0507c518fc53a\",\n        \"period_start\": \"2026-04-08T00:00:00Z\",\n        \"period_end\": \"2026-04-09T00:00:00Z\",\n        \"sport\": \"Sports / Basketball / NBA\",\n        \"realized_pnl\": \"-15890.22\",\n        \"trade_count\": 756,\n        \"win_count\": 25,\n        \"loss_count\": 29,\n        \"volume\": \"378102.47\"\n      }\n    ]\n  }\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Smart Money Tracking",
+          "item": [
+            {
+              "name": "Smart Money Positions",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"agent_id\": 591,\n  \"params\": {\n    \"sport\": \"Sports\",\n    \"min_shares\": \"100\",\n    \"min_sport_pnl\": \"10000\",\n    \"min_trades\": \"5\"\n  },\n  \"pagination\": {\n    \"limit\": 50,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ]
+                },
+                "description": "Reveals which active, open sports markets on Polymarket currently have capital from verified sharp wallets — traders who have demonstrated consistent profitability in a specific sport over the last 15 days.\n\nFor each position, you see the market question, outcome side, number of shares held, average entry price, current market price, unrealized PnL, and the trader's sport-specific track record — all filtered to remove Sybil wallets, suspicious win rates, and high-risk accounts.\n\nFor sportsbooks and trading desks, this is the closest thing to a real-time sharp money feed from an unregulated, unbiased market: you can see exactly which upcoming games have attracted significant capital from proven sports bettors on Polymarket, which side they're on, and at what price they entered.\n\n### Available Filters\n\n| Parameter | Type | Description | Example |\n| --- | --- | --- | --- |\n| `sport` | String | Sport filter — `Sports` (all), `NBA`, `NFL`, `EPL`, etc. | `\"Sports\"` |\n| `min_shares` | String | Minimum shares held in a position | `\"100\"` |\n| `min_sport_pnl` | String | Minimum 15-day sport PnL of the trader (USD) | `\"10000\"` |\n| `min_trades` | String | Minimum number of trades by the trader | `\"5\"` |\n\n### Response Fields\n\n| Field | Type | Description |\n| --- | --- | --- |\n| `proxy_wallet` | String | Wallet address of the sharp trader |\n| `question` | String | Market question (e.g. \"Thunder vs. Celtics\") |\n| `outcome` | String | The side the trader is holding (e.g. \"Celtics\") |\n| `slug` | String | Market slug identifier |\n| `shares` | String (Decimal) | Number of shares held |\n| `avg_cost` | String (Decimal) | Average entry price per share |\n| `current_price` | String (Decimal) | Current market price |\n| `unrealized_pnl` | String (Decimal) | Unrealized profit/loss on the position |\n| `end_date` | String (ISO 8601) | Market end/resolution date |\n| `liquidity` | String (Decimal) | Total market liquidity |\n| `market_volume` | String (Decimal) | Total market volume |\n| `sport_pnl_15d` | String (Decimal) | Trader's 15-day PnL in this sport |\n| `sport_roi_15d` | String (Decimal) | Trader's 15-day ROI % in this sport |\n| `sport_trades_15d` | Integer | Trader's 15-day trade count in this sport |\n| `sport_win_rate_pct_15d` | String (Decimal) | Trader's 15-day win rate % in this sport |\n\n### Tips for Best Results\n\n- Use `sport` filter to focus on a specific league (e.g. \"Sports / Basketball / NBA\")\n- Set `min_sport_pnl` high (e.g. 10000+) to only see positions from truly profitable traders\n- Compare `avg_cost` vs `current_price` to see if the market has moved in their favor\n- Positions with high `shares` and positive `unrealized_pnl` signal strong conviction bets\n- Use `end_date` to filter for upcoming games vs already resolved markets\n\n---\n**agent_id:** `591`"
+              },
+              "response": [
+                {
+                  "name": "Example Response",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"agent_id\": 591,\n  \"params\": {\n    \"sport\": \"Sports\",\n    \"min_shares\": \"100\",\n    \"min_sport_pnl\": \"10000\",\n    \"min_trades\": \"5\"\n  },\n  \"pagination\": {\n    \"limit\": 50,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"timestamp\": \"\",\n  \"params\": {\n    \"min_shares\": \"100\",\n    \"min_sport_pnl\": \"10000\",\n    \"min_trades\": \"5\",\n    \"sport\": \"Sports\"\n  },\n  \"pagination\": {\n    \"limit\": 100,\n    \"offset\": 0,\n    \"has_more\": false\n  },\n  \"data\": {\n    \"results\": [\n      {\n        \"avg_cost\": \"0.4100\",\n        \"current_price\": \"0.5700\",\n        \"end_date\": \"2026-03-25T23:30:00Z\",\n        \"liquidity\": \"530797.63\",\n        \"market_volume\": \"590350.75\",\n        \"outcome\": \"Celtics\",\n        \"proxy_wallet\": \"0x2a2c53bd278c04da9962fcf96490e17f3dfb9bc1\",\n        \"question\": \"Thunder vs. Celtics\",\n        \"shares\": \"60434.91\",\n        \"slug\": \"nba-okc-bos-2026-03-25\",\n        \"sport_pnl_15d\": \"974213.94\",\n        \"sport_roi_15d\": \"1.54\",\n        \"sport_trades_15d\": 52449,\n        \"sport_win_rate_pct_15d\": \"53.5\",\n        \"unrealized_pnl\": \"9669.59\"\n      },\n      {\n        \"avg_cost\": \"0.4600\",\n        \"current_price\": \"0.5400\",\n        \"end_date\": \"2026-03-26T04:00:00Z\",\n        \"liquidity\": \"5138831.26\",\n        \"market_volume\": \"230061.01\",\n        \"outcome\": \"Iowa Hawkeyes\",\n        \"proxy_wallet\": \"0x2a2c53bd278c04da9962fcf96490e17f3dfb9bc1\",\n        \"question\": \"Nebraska Cornhuskers vs. Iowa Hawkeyes\",\n        \"shares\": \"48507.26\",\n        \"slug\": \"cbb-nebr-iowa-2026-03-26\",\n        \"sport_pnl_15d\": \"974213.94\",\n        \"sport_roi_15d\": \"1.54\",\n        \"sport_trades_15d\": 52449,\n        \"sport_win_rate_pct_15d\": \"53.5\",\n        \"unrealized_pnl\": \"3880.58\"\n      }\n    ]\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Market Pulse: Summary",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"agent_id\": 593,\n  \"params\": {\n    \"condition_id\": \"0xc094fd60c0a09ba0df48a086ef91e12390fa8777fcd9cb63c154e9622cb1d497\",\n    \"sport\": \"Sports\",\n    \"min_shares\": \"100\",\n    \"min_sport_pnl\": \"1000\"\n  },\n  \"pagination\": {\n    \"limit\": 100,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ]
+                },
+                "description": "Given a Polymarket condition ID, returns a smart money consensus snapshot for each outcome side of a sports market — showing how many verified sharp wallets are positioned on each side, their total shares, average entry price, average sport-specific ROI, average win rate, and combined sport PnL over the last 15 days.\n\nHedging wallets, Sybil accounts, and suspicious win rate flags are automatically excluded, leaving only directional positions from proven sports bettors. The sport category is auto-detected from the market's own tags if not provided.\n\nFor sportsbooks and trading desks, this is a single-call answer to the question: where is smart prediction market money sitting on this game, and how sharp is it?\n\n### Available Filters\n\n| Parameter | Type | Description | Example |\n| --- | --- | --- | --- |\n| `condition_id` | String | Polymarket condition ID for the market. Required. | `\"0xc094fd60c0a09ba0df48a086ef91e12390fa8777fcd9cb63c154e9622cb1d497\"` |\n| `sport` | String | Sport category override (auto-detected if not provided) | `\"Sports\"` |\n| `min_shares` | String | Minimum shares for a position to be included | `\"100\"` |\n| `min_sport_pnl` | String | Minimum 15-day sport PnL of the trader (USD) | `\"1000\"` |\n\n### Response Fields\n\n| Field | Type | Description |\n| --- | --- | --- |\n| `question` | String | Market question (e.g. \"Will the Memphis Grizzlies win the 2026 NBA Finals?\") |\n| `outcome` | String | Outcome side (\"Yes\" / \"No\" or team names) |\n| `slug` | String | Market slug identifier |\n| `sharp_wallet_count` | Integer | Number of verified sharp wallets on this side |\n| `total_sharp_shares` | String (Decimal) | Total shares held by sharp wallets on this side |\n| `avg_entry_price` | String (Decimal) | Average entry price of sharp positions |\n| `current_price` | String (Decimal) | Current market price |\n| `avg_sport_roi` | String (Decimal) | Average 15-day sport ROI % of traders on this side |\n| `avg_win_rate_pct` | String (Decimal) | Average 15-day sport win rate % of traders on this side |\n| `total_sport_pnl` | String (Decimal) | Combined 15-day sport PnL of traders on this side |\n| `detected_sport` | String | Auto-detected sport category from market tags |\n| `end_date` | String (ISO 8601) | Market resolution date |\n| `liquidity` | String (Decimal) | Total market liquidity |\n| `market_volume` | String (Decimal) | Total market volume |\n\n### Tips for Best Results\n\n- Compare `sharp_wallet_count` and `total_sport_pnl` between the two outcome sides to see which direction smart money favors\n- A large gap in `avg_sport_roi` between sides suggests one side has much sharper traders\n- If `avg_entry_price` is far from `current_price`, sharp money entered early — the signal may already be priced in\n- Use `min_sport_pnl` to raise the bar on what counts as \"sharp\" (higher = fewer but more proven traders)\n\n---\n**agent_id:** `593`"
+              },
+              "response": [
+                {
+                  "name": "Example Response",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"agent_id\": 593,\n  \"params\": {\n    \"condition_id\": \"0xc094fd60c0a09ba0df48a086ef91e12390fa8777fcd9cb63c154e9622cb1d497\",\n    \"sport\": \"Sports\",\n    \"min_shares\": \"100\",\n    \"min_sport_pnl\": \"1000\"\n  },\n  \"pagination\": {\n    \"limit\": 100,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"timestamp\": \"\",\n  \"params\": {\n    \"condition_id\": \"0xc094fd60c0a09ba0df48a086ef91e12390fa8777fcd9cb63c154e9622cb1d497\",\n    \"min_shares\": \"100\",\n    \"min_sport_pnl\": \"1000\",\n    \"sport\": \"Sports\"\n  },\n  \"pagination\": {\n    \"limit\": 100,\n    \"offset\": 0,\n    \"has_more\": false\n  },\n  \"data\": {\n    \"results\": [\n      {\n        \"avg_entry_price\": \"0.9941\",\n        \"avg_sport_roi\": \"3.94\",\n        \"avg_win_rate_pct\": \"75.1\",\n        \"current_price\": \"0.0010\",\n        \"detected_sport\": \"Sports\",\n        \"end_date\": \"2026-07-01T00:00:00Z\",\n        \"liquidity\": \"1606333.32\",\n        \"market_volume\": \"36148648.29\",\n        \"outcome\": \"No\",\n        \"question\": \"Will the Memphis Grizzlies win the 2026 NBA Finals?\",\n        \"sharp_wallet_count\": 4,\n        \"slug\": \"will-the-memphis-grizzlies-win-the-2026-nba-finals\",\n        \"total_sharp_shares\": \"9756.90\",\n        \"total_sport_pnl\": \"7165.33\"\n      },\n      {\n        \"avg_entry_price\": \"0.0037\",\n        \"avg_sport_roi\": \"4.41\",\n        \"avg_win_rate_pct\": \"66.6\",\n        \"current_price\": \"0.0010\",\n        \"detected_sport\": \"Sports\",\n        \"end_date\": \"2026-07-01T00:00:00Z\",\n        \"liquidity\": \"1606333.32\",\n        \"market_volume\": \"36148648.29\",\n        \"outcome\": \"Yes\",\n        \"question\": \"Will the Memphis Grizzlies win the 2026 NBA Finals?\",\n        \"sharp_wallet_count\": 3,\n        \"slug\": \"will-the-memphis-grizzlies-win-the-2026-nba-finals\",\n        \"total_sharp_shares\": \"954.16\",\n        \"total_sport_pnl\": \"13801.15\"\n      }\n    ]\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Market Pulse: Positions",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"agent_id\": 594,\n  \"params\": {\n    \"condition_id\": \"0xc094fd60c0a09ba0df48a086ef91e12390fa8777fcd9cb63c154e9622cb1d497\",\n    \"sport\": \"Sports\",\n    \"min_shares\": \"100\",\n    \"min_sport_pnl\": \"1000\"\n  },\n  \"pagination\": {\n    \"limit\": 100,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ]
+                },
+                "description": "Given a Polymarket condition ID, returns the individual sharp wallet positions on a specific sports market — one row per wallet per outcome side, showing shares held, average entry price, current market price, unrealized PnL, and the wallet's sport-specific track record over the last 15 days including PnL, ROI, win rate, and trade count.\n\nHedgers, Sybil wallets, and high-risk accounts are filtered out so every position returned represents a genuine directional bet from a verified sports specialist. The sport category is auto-detected from the market's own tags if not provided.\n\nUse this alongside Market Pulse: Summary when you need to drill into the individual wallets behind the consensus — seeing exactly who is on each side, how much they have at stake, and whether they are currently profitable or underwater.\n\n### Available Filters\n\n| Parameter | Type | Description | Example |\n| --- | --- | --- | --- |\n| `condition_id` | String | Polymarket condition ID for the market. Required. | `\"0xc094fd60c0a09ba0df48a086ef91e12390fa8777fcd9cb63c154e9622cb1d497\"` |\n| `sport` | String | Sport category override (auto-detected if not provided) | `\"Sports\"` |\n| `min_shares` | String | Minimum shares for a position to be included | `\"100\"` |\n| `min_sport_pnl` | String | Minimum 15-day sport PnL of the trader (USD) | `\"1000\"` |\n\n### Response Fields\n\n| Field | Type | Description |\n| --- | --- | --- |\n| `proxy_wallet` | String | Wallet address of the sharp trader |\n| `question` | String | Market question |\n| `outcome` | String | Outcome side the trader is positioned on |\n| `slug` | String | Market slug identifier |\n| `shares` | String (Decimal) | Number of shares held |\n| `avg_cost` | String (Decimal) | Average entry price per share |\n| `current_price` | String (Decimal) | Current market price |\n| `unrealized_pnl` | String (Decimal) | Unrealized profit/loss on the position |\n| `end_date` | String (ISO 8601) | Market resolution date |\n| `liquidity` | String (Decimal) | Total market liquidity |\n| `market_volume` | String (Decimal) | Total market volume |\n| `sport_pnl_15d` | String (Decimal) | Trader's 15-day PnL in this sport |\n| `sport_roi_15d` | String (Decimal) | Trader's 15-day ROI % in this sport |\n| `sport_trades_15d` | Integer | Trader's 15-day trade count in this sport |\n| `sport_win_rate_pct_15d` | String (Decimal) | Trader's 15-day win rate % in this sport |\n\n### Tips for Best Results\n\n- Use alongside Market Pulse: Summary to first see the consensus, then drill into individual wallets\n- Sort by `sport_pnl_15d` to identify the most profitable traders on each side\n- Compare `avg_cost` vs `current_price` to see which wallets timed their entry well\n- Wallets with high `sport_roi_15d` and high `shares` represent the strongest conviction signals\n\n---\n**agent_id:** `594`"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Market Quality & Signals",
+          "item": [
+            {
+              "name": "Sport Market Insights",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"agent_id\": 600,\n  \"params\": {\n    \"condition_id\": \"ALL\",\n    \"sport\": \"NBA\",\n    \"min_volume_24h\": \"10000\",\n    \"min_liquidity_percentile\": \"50\",\n    \"volume_trend\": \"ALL\"\n  },\n  \"pagination\": {\n    \"limit\": 20,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ]
+                },
+                "description": "Market quality and structure analysis for sport markets. Combines liquidity tiers, volume dynamics, whale concentration, trader participation, and squeeze risk flags. Only returns markets tagged as sports in the Heisenberg category system.\n\nUse this to discover high-quality sport markets for trading, or to assess the structural risk of a specific market before placing a bet. Markets with high liquidity, diverse trader participation, and no whale concentration are the safest to trade.\n\n### Available Filters\n\n| Parameter | Type | Description | Example |\n| --- | --- | --- | --- |\n| `condition_id` | String | Specific market condition ID, or `ALL` for discovery | `\"ALL\"` |\n| `sport` | String | Sport filter — `Sports` (all), `NBA`, `NFL`, `NHL`, `EPL`, etc. | `\"NBA\"` |\n| `min_volume_24h` | String | Minimum 24h volume in USD | `\"10000\"` |\n| `min_liquidity_percentile` | String | Minimum liquidity percentile (0-100) | `\"50\"` |\n| `volume_trend` | String | Volume direction: `UP`, `DOWN`, `Spiking`, or `ALL` | `\"UP\"` |\n| `min_top1_wallet_pct` | String | Minimum % held by top wallet (whale filter) | `\"10\"` |\n| `max_unique_traders_7d` | String | Maximum unique traders in 7 days | `\"1000\"` |\n\n### Response Fields\n\n| Field | Type | Description |\n| --- | --- | --- |\n| `condition_id` | String | Market condition ID |\n| `question` | String | Market question |\n| `slug` | String | Market slug |\n| `sport` | String | Detected sport category |\n| `liquidity` | String (Decimal) | Total market liquidity (USD) |\n| `liquidity_tier` | String | `High`, `Medium`, or `Low` |\n| `liquidity_percentile` | Number | Percentile rank vs all sport markets |\n| `volume_24h` | String (Decimal) | 24-hour trading volume (USD) |\n| `volume_7d` | String (Decimal) | 7-day trading volume (USD) |\n| `volume_trend` | String | `UP`, `DOWN`, or `Spiking` |\n| `unique_traders_7d` | Integer | Unique trader count in 7 days |\n| `top1_wallet_pct` | Number | % of total shares held by largest wallet |\n| `top5_wallet_pct` | Number | % of total shares held by top 5 wallets |\n| `whale_concentration_flag` | Boolean | Whether whale concentration is dangerously high |\n| `squeeze_risk` | String | `Low`, `Medium`, or `High` |\n| `end_date` | String (ISO 8601) | Market resolution date |\n\n### Tips for Best Results\n\n- Use `volume_trend: \"Spiking\"` to find markets with sudden interest (often pre-game news)\n- High `top1_wallet_pct` (>30%) means one wallet dominates — price can be manipulated\n- Pair with Market Pulse: Summary to cross-reference quality with smart money direction\n- Set `min_liquidity_percentile: \"70\"` to focus on liquid markets where you can get in/out\n\n---\n**agent_id:** `600`"
+              },
+              "response": [
+                {
+                  "name": "Example Response",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"agent_id\": 600,\n  \"params\": {\n    \"condition_id\": \"ALL\",\n    \"sport\": \"NBA\",\n    \"min_volume_24h\": \"10000\",\n    \"min_liquidity_percentile\": \"50\",\n    \"volume_trend\": \"ALL\"\n  },\n  \"pagination\": {\n    \"limit\": 20,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"timestamp\": \"\",\n  \"params\": {\n    \"condition_id\": \"ALL\",\n    \"sport\": \"NBA\",\n    \"min_volume_24h\": \"10000\",\n    \"min_liquidity_percentile\": \"50\",\n    \"volume_trend\": \"ALL\"\n  },\n  \"pagination\": {\n    \"limit\": 20,\n    \"offset\": 0,\n    \"has_more\": true\n  },\n  \"data\": {\n    \"results\": [\n      {\n        \"condition_id\": \"0xabc123def456...\",\n        \"question\": \"Cavaliers vs. Celtics\",\n        \"slug\": \"nba-cle-bos-2026-04-11\",\n        \"sport\": \"Sports / Basketball / NBA\",\n        \"liquidity\": \"842190.55\",\n        \"liquidity_tier\": \"High\",\n        \"liquidity_percentile\": 91.3,\n        \"volume_24h\": \"128450.30\",\n        \"volume_7d\": \"654210.88\",\n        \"volume_trend\": \"UP\",\n        \"unique_traders_7d\": 342,\n        \"top1_wallet_pct\": 8.2,\n        \"top5_wallet_pct\": 22.7,\n        \"whale_concentration_flag\": false,\n        \"squeeze_risk\": \"Low\",\n        \"end_date\": \"2026-04-12T00:00:00Z\"\n      }\n    ]\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Closing Line",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"agent_id\": 602,\n  \"params\": {\n    \"condition_id\": \"0xc4710f42fdf8c00ec22b1a3d9c918e29422dc4e5aa8d07c95ab72c4440a8eda3\"\n  },\n  \"pagination\": {\n    \"limit\": 20,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ]
+                },
+                "description": "Returns the pre-game closing price for each outcome of a market. Computed as the volume-weighted average price (VWAP) of all trades in the last 10 minutes before game start (tipoff/kickoff). Essential for CLV (Closing Line Value) analysis — compare your entry price against the closing VWAP to measure edge.\n\nPositive CLV means you got a better price than the market settled on, which is the single most reliable indicator of long-term betting edge.\n\n### Available Filters\n\n| Parameter | Type | Description | Example |\n| --- | --- | --- | --- |\n| `condition_id` | String | Hex condition ID of the market. Required. | `\"0xc094fd60c0a09ba0df48a086ef91e12390fa8777fcd9cb63c154e9622cb1d497\"` |\n\n### Response Fields\n\n| Field | Type | Description |\n| --- | --- | --- |\n| `condition_id` | String | Market condition ID |\n| `outcome` | String | Outcome side (e.g. \"Yes\", \"No\", team name) |\n| `closing_vwap` | String (Decimal) | Volume-weighted average price in last 10 min |\n| `closing_high` | String (Decimal) | Highest trade price in closing window |\n| `closing_low` | String (Decimal) | Lowest trade price in closing window |\n| `closing_volume` | String (Decimal) | Total volume traded in closing window (USD) |\n| `closing_trade_count` | Integer | Number of trades in closing window |\n| `last_trade_time` | String (ISO 8601) | Timestamp of last trade before game start |\n| `game_start_time` | String (ISO 8601) | Detected game start time |\n| `is_resolved` | Boolean | Whether the market has been resolved |\n| `winning_outcome` | String | The winning outcome (if resolved) |\n\n### Tips for Best Results\n\n- Compare your entry price against `closing_vwap` — if you bought lower, you had positive CLV\n- Markets with high `closing_volume` have more reliable closing lines\n- Use with Batch Market Resolution for post-game settlement of multiple markets at once\n- If `closing_trade_count` is very low, the closing VWAP may not be reliable\n\n---\n**agent_id:** `602`"
+              },
+              "response": [
+                {
+                  "name": "Example Response",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"agent_id\": 602,\n  \"params\": {\n    \"condition_id\": \"0xc4710f42fdf8c00ec22b1a3d9c918e29422dc4e5aa8d07c95ab72c4440a8eda3\"\n  },\n  \"pagination\": {\n    \"limit\": 20,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"timestamp\": \"\",\n  \"params\": {\n    \"condition_id\": \"0xc4710f42fdf8c00ec22b1a3d9c918e29422dc4e5aa8d07c95ab72c4440a8eda3\"\n  },\n  \"pagination\": {\n    \"limit\": 20,\n    \"offset\": 0,\n    \"has_more\": false\n  },\n  \"data\": {\n    \"results\": [\n      {\n        \"condition_id\": \"0xc4710f42fdf8c00ec22b1a3d9c918e29422dc4e5aa8d07c95ab72c4440a8eda3\",\n        \"outcome\": \"Yes\",\n        \"closing_vwap\": \"0.6234\",\n        \"closing_high\": \"0.6500\",\n        \"closing_low\": \"0.6100\",\n        \"closing_volume\": \"45230.80\",\n        \"closing_trade_count\": 187,\n        \"last_trade_time\": \"2026-03-25T23:29:42Z\",\n        \"game_start_time\": \"2026-03-25T23:30:00Z\",\n        \"is_resolved\": true,\n        \"winning_outcome\": \"Yes\"\n      },\n      {\n        \"condition_id\": \"0xc4710f42fdf8c00ec22b1a3d9c918e29422dc4e5aa8d07c95ab72c4440a8eda3\",\n        \"outcome\": \"No\",\n        \"closing_vwap\": \"0.3766\",\n        \"closing_high\": \"0.3900\",\n        \"closing_low\": \"0.3500\",\n        \"closing_volume\": \"31850.20\",\n        \"closing_trade_count\": 142,\n        \"last_trade_time\": \"2026-03-25T23:29:38Z\",\n        \"game_start_time\": \"2026-03-25T23:30:00Z\",\n        \"is_resolved\": true,\n        \"winning_outcome\": \"Yes\"\n      }\n    ]\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Price Jumps",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"agent_id\": 596,\n  \"params\": {\n    \"token_id\": \"17789085610445574737736071841171346894908061476295263017474385142500848135260\",\n    \"resolution\": \"15m\",\n    \"min_change_pct\": \"10\",\n    \"lookback_hours\": \"24\"\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ]
+                },
+                "description": "Detects sudden price movements on a market outcome by comparing consecutive candlestick closes. Useful for spotting sharp money entries, injury news impact, or line movement on sport markets before tipoff.\n\nRequires a `token_id` (not `condition_id`). Get token IDs from Polymarket Markets which returns `side_a_token_id` and `side_b_token_id`.\n\n### Available Filters\n\n| Parameter | Type | Description | Example |\n| --- | --- | --- | --- |\n| `token_id` | String | Token ID of the market outcome. Required. | `\"17789085610445574737736071841171346894908061476295263017474385142500848135260\"` |\n| `resolution` | String | Candle resolution. Options: `1m`, `5m`, `15m`, `1h`, `4h`, `1d` | `\"15m\"` |\n| `min_change_pct` | String | Minimum absolute % change to qualify as a jump | `\"10\"` |\n| `lookback_hours` | String | How many hours back to scan | `\"24\"` |\n\n### Response Fields\n\n| Field | Type | Description |\n| --- | --- | --- |\n| `token_id` | String | Token ID of the outcome |\n| `timestamp` | String (ISO 8601) | Time of the price jump |\n| `open_price` | String (Decimal) | Candle open price |\n| `close_price` | String (Decimal) | Candle close price |\n| `change_pct` | Number | Percentage change from previous close |\n| `volume` | String (Decimal) | Volume during the candle |\n| `direction` | String | `up` or `down` |\n\n### Tips for Best Results\n\n- Use `resolution: \"5m\"` or `\"15m\"` for catching sharp entries around game time\n- Large jumps with high volume confirm real capital movement, not just noise\n- Pair with Smart Money Positions to see if sharp wallets drove the move\n- Use `lookback_hours: \"4\"` for pre-game line monitoring\n\n---\n**agent_id:** `596`"
+              },
+              "response": [
+                {
+                  "name": "Example Response",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"agent_id\": 596,\n  \"params\": {\n    \"token_id\": \"17789085610445574737736071841171346894908061476295263017474385142500848135260\",\n    \"resolution\": \"15m\",\n    \"min_change_pct\": \"10\",\n    \"lookback_hours\": \"24\"\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"timestamp\": \"\",\n  \"params\": {\n    \"token_id\": \"17789085610445574737736071841171346894908061476295263017474385142500848135260\",\n    \"resolution\": \"15m\",\n    \"min_change_pct\": \"10\",\n    \"lookback_hours\": \"24\"\n  },\n  \"pagination\": {\n    \"limit\": 20,\n    \"offset\": 0,\n    \"has_more\": false\n  },\n  \"data\": {\n    \"results\": [\n      {\n        \"token_id\": \"17789085610445574737736071841171346894908061476295263017474385142500848135260\",\n        \"timestamp\": \"2026-04-10T19:15:00Z\",\n        \"open_price\": \"0.4500\",\n        \"close_price\": \"0.5200\",\n        \"change_pct\": 15.56,\n        \"volume\": \"28430.10\",\n        \"direction\": \"up\"\n      },\n      {\n        \"token_id\": \"17789085610445574737736071841171346894908061476295263017474385142500848135260\",\n        \"timestamp\": \"2026-04-10T14:30:00Z\",\n        \"open_price\": \"0.5100\",\n        \"close_price\": \"0.4400\",\n        \"change_pct\": -13.73,\n        \"volume\": \"19220.55\",\n        \"direction\": \"down\"\n      }\n    ]\n  }\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Market & Trade Data",
+          "item": [
+            {
+              "name": "Sport Trades",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"agent_id\": 597,\n  \"params\": {\n    \"market_slug\": \"nba-\",\n    \"condition_id\": \"ALL\",\n    \"proxy_wallet\": \"ALL\",\n    \"side\": \"ALL\",\n    \"start_time\": \"1600000000\",\n    \"end_time\": \"2200000000\"\n  },\n  \"pagination\": {\n    \"limit\": 20,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ]
+                },
+                "description": "Fetch trades filtered by sport using slug prefix. Resolves slugs from the market table first, then joins to trades on indexed `condition_id` for speed (9x faster than LIKE on trades).\n\nFor sport filtering, pass a slug prefix as `market_slug`:\n- `nba-` → all NBA trades\n- `nfl-` → all NFL trades\n- `epl-` → all EPL trades\n- `nba-hou-gsw-2026-04-05` → specific game\n\n### Available Filters\n\n| Parameter | Type | Description | Example |\n| --- | --- | --- | --- |\n| `market_slug` | String | Slug or slug prefix for sport filtering. Required for sport. | `\"nba-\"` |\n| `condition_id` | String | Hex condition ID for specific market, or `ALL` | `\"ALL\"` |\n| `proxy_wallet` | String | Wallet address to filter by trader, or `ALL` | `\"ALL\"` |\n| `side` | String | Trade side: `BUY`, `SELL`, or `ALL` | `\"ALL\"` |\n| `start_time` | String | Unix timestamp (seconds) for range start | `\"1600000000\"` |\n| `end_time` | String | Unix timestamp (seconds) for range end | `\"2200000000\"` |\n\n### Response Fields\n\n| Field | Type | Description |\n| --- | --- | --- |\n| `trade_id` | String | Unique trade identifier |\n| `condition_id` | String | Market condition ID |\n| `market_slug` | String | Market slug |\n| `proxy_wallet` | String | Trader wallet address |\n| `side` | String | `BUY` or `SELL` |\n| `outcome` | String | Outcome traded |\n| `shares` | String (Decimal) | Number of shares |\n| `price` | String (Decimal) | Execution price |\n| `amount` | String (Decimal) | Total trade value (USD) |\n| `timestamp` | String (ISO 8601) | Trade execution time |\n\n### Tips for Best Results\n\n- Use slug prefixes (`nba-`, `nfl-`) for league-wide trade feeds\n- Combine `proxy_wallet` with `market_slug` to track a specific bettor's sport trades\n- Use `side: \"BUY\"` to focus on market entries vs exits\n\n---\n**agent_id:** `597`"
+              },
+              "response": [
+                {
+                  "name": "Example Response",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"agent_id\": 597,\n  \"params\": {\n    \"market_slug\": \"nba-\",\n    \"condition_id\": \"ALL\",\n    \"proxy_wallet\": \"ALL\",\n    \"side\": \"ALL\",\n    \"start_time\": \"1600000000\",\n    \"end_time\": \"2200000000\"\n  },\n  \"pagination\": {\n    \"limit\": 20,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"timestamp\": \"\",\n  \"params\": {\n    \"market_slug\": \"nba-\",\n    \"condition_id\": \"ALL\",\n    \"proxy_wallet\": \"ALL\",\n    \"side\": \"ALL\",\n    \"start_time\": \"1600000000\",\n    \"end_time\": \"2200000000\"\n  },\n  \"pagination\": {\n    \"limit\": 20,\n    \"offset\": 0,\n    \"has_more\": true\n  },\n  \"data\": {\n    \"results\": [\n      {\n        \"trade_id\": \"0xabc123...\",\n        \"condition_id\": \"0xdef456...\",\n        \"market_slug\": \"nba-cle-bos-2026-04-11\",\n        \"proxy_wallet\": \"0x37c1874a60d348903594a96703e0507c518fc53a\",\n        \"side\": \"BUY\",\n        \"outcome\": \"Celtics\",\n        \"shares\": \"5000.00\",\n        \"price\": \"0.5800\",\n        \"amount\": \"2900.00\",\n        \"timestamp\": \"2026-04-10T18:42:15Z\"\n      }\n    ]\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Polymarket Markets",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"agent_id\": 574,\n  \"params\": {\n    \"market_slug\": \"nba-\",\n    \"min_volume\": \"10000\",\n    \"closed\": \"False\",\n    \"end_date_min\": \"1600000000\",\n    \"end_date_max\": \"2200000000\"\n  },\n  \"pagination\": {\n    \"limit\": 20,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ]
+                },
+                "description": "Search Polymarket markets by condition ID, slug prefix, volume, or resolution status. For sport markets, use slug prefixes:\n- `nba-` → all NBA markets\n- `nfl-` → all NFL markets\n- `epl-` → all EPL markets\n- `mlb-` → all MLB markets\n- `nhl-` → all NHL markets\n\nReturns market metadata including token IDs needed for Price Jumps, Candlesticks, and Orderbook queries.\n\n### Available Filters\n\n| Parameter | Type | Description | Example |\n| --- | --- | --- | --- |\n| `condition_id` | String | Hex condition ID of a specific market | `\"0xabc123...\"` |\n| `market_slug` | String | Slug or slug prefix (e.g. `nba-` for all NBA) | `\"nba-\"` |\n| `min_volume` | String | Minimum traded volume in USD | `\"10000\"` |\n| `closed` | String | `True` for resolved, `False` for open. Omit for both. | `\"False\"` |\n| `end_date_min` | String | Unix timestamp (seconds) for earliest end date | `\"1600000000\"` |\n| `end_date_max` | String | Unix timestamp (seconds) for latest end date | `\"2200000000\"` |\n\n### Response Fields\n\n| Field | Type | Description |\n| --- | --- | --- |\n| `condition_id` | String | Market condition ID |\n| `question` | String | Market question |\n| `slug` | String | Market slug |\n| `end_date` | String (ISO 8601) | Market resolution date |\n| `volume` | String (Decimal) | Total traded volume (USD) |\n| `liquidity` | String (Decimal) | Current liquidity |\n| `closed` | Boolean | Whether market is resolved |\n| `side_a_token_id` | String | Token ID for outcome A (needed for candles/orderbook/price jumps) |\n| `side_b_token_id` | String | Token ID for outcome B |\n| `outcome_a` | String | Label for outcome A |\n| `outcome_b` | String | Label for outcome B |\n| `current_price_a` | String (Decimal) | Current price for outcome A |\n| `current_price_b` | String (Decimal) | Current price for outcome B |\n\n### Tips for Best Results\n\n- Use this to get `side_a_token_id` / `side_b_token_id` needed by Price Jumps, Candlesticks, and Orderbook\n- Filter with `closed: \"False\"` to only see active markets\n- Combine slug prefix with `min_volume` to find liquid sport markets\n\n---\n**agent_id:** `574`"
+              },
+              "response": [
+                {
+                  "name": "Example Response",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"agent_id\": 574,\n  \"params\": {\n    \"market_slug\": \"nba-\",\n    \"min_volume\": \"10000\",\n    \"closed\": \"False\",\n    \"end_date_min\": \"1600000000\",\n    \"end_date_max\": \"2200000000\"\n  },\n  \"pagination\": {\n    \"limit\": 20,\n    \"offset\": 0\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"timestamp\": \"\",\n  \"params\": {\n    \"market_slug\": \"nba-\",\n    \"min_volume\": \"10000\",\n    \"closed\": \"False\",\n    \"end_date_min\": \"1600000000\",\n    \"end_date_max\": \"2200000000\"\n  },\n  \"pagination\": {\n    \"limit\": 20,\n    \"offset\": 0,\n    \"has_more\": true\n  },\n  \"data\": {\n    \"results\": [\n      {\n        \"condition_id\": \"0xabc123def456...\",\n        \"question\": \"Cavaliers vs. Celtics\",\n        \"slug\": \"nba-cle-bos-2026-04-11\",\n        \"end_date\": \"2026-04-12T00:00:00Z\",\n        \"volume\": \"523890.44\",\n        \"liquidity\": \"842190.55\",\n        \"closed\": false,\n        \"side_a_token_id\": \"85953619064670985626771564660881103494957821937504170459975285010511861618293\",\n        \"side_b_token_id\": \"98765432109876543210\",\n        \"outcome_a\": \"Cavaliers\",\n        \"outcome_b\": \"Celtics\",\n        \"current_price_a\": \"0.4200\",\n        \"current_price_b\": \"0.5800\"\n      }\n    ]\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Polymarket Candlesticks",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"agent_id\": 568,\n  \"params\": {\n    \"token_id\": \"85953619064670985626771564660881103494957821937504170459975285010511861618293\",\n    \"interval\": \"1h\",\n    \"start_time\": \"1769910300\",\n    \"end_time\": \"1770034843377\"\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ]
+                },
+                "description": "OHLCV candlestick data for a Polymarket token. Use to track price movement and volume patterns on sport markets over time.\n\nRequires a `token_id` — get this from Polymarket Markets (`side_a_token_id` / `side_b_token_id`).\n\n### Available Filters\n\n| Parameter | Type | Description | Example |\n| --- | --- | --- | --- |\n| `token_id` | String | Token ID of the market outcome. Required. | `\"85953619064670985626771564660881103494957821937504170459975285010511861618293\"` |\n| `interval` | String | Candle interval: `1m`, `5m`, `1h`, or `1d` | `\"1h\"` |\n| `start_time` | String | Unix timestamp (seconds) for range start | `\"1769910300\"` |\n| `end_time` | String | Unix timestamp (seconds) for range end | `\"1770034843377\"` |\n\n### Response Fields\n\n| Field | Type | Description |\n| --- | --- | --- |\n| `token_id` | String | Token ID |\n| `timestamp` | String (ISO 8601) | Candle start time |\n| `open` | String (Decimal) | Opening price |\n| `high` | String (Decimal) | Highest price |\n| `low` | String (Decimal) | Lowest price |\n| `close` | String (Decimal) | Closing price |\n| `volume` | String (Decimal) | Volume during candle (USD) |\n\n### Tips for Best Results\n\n- Use `1m` or `5m` intervals for intraday / pre-game analysis\n- Use `1h` or `1d` for multi-day trends\n- Pair with Price Jumps to zoom into specific anomalies on the chart\n\n---\n**agent_id:** `568`"
+              },
+              "response": [
+                {
+                  "name": "Example Response",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"agent_id\": 568,\n  \"params\": {\n    \"token_id\": \"85953619064670985626771564660881103494957821937504170459975285010511861618293\",\n    \"interval\": \"1h\",\n    \"start_time\": \"1769910300\",\n    \"end_time\": \"1770034843377\"\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"timestamp\": \"\",\n  \"params\": {\n    \"token_id\": \"85953619064670985626771564660881103494957821937504170459975285010511861618293\",\n    \"interval\": \"1h\",\n    \"start_time\": \"1769910300\",\n    \"end_time\": \"1770034843377\"\n  },\n  \"data\": {\n    \"results\": [\n      {\n        \"token_id\": \"85953619064670985626771564660881103494957821937504170459975285010511861618293\",\n        \"timestamp\": \"2026-04-10T18:00:00Z\",\n        \"open\": \"0.5600\",\n        \"high\": \"0.5850\",\n        \"low\": \"0.5520\",\n        \"close\": \"0.5800\",\n        \"volume\": \"42310.55\"\n      },\n      {\n        \"token_id\": \"85953619064670985626771564660881103494957821937504170459975285010511861618293\",\n        \"timestamp\": \"2026-04-10T17:00:00Z\",\n        \"open\": \"0.5450\",\n        \"high\": \"0.5620\",\n        \"low\": \"0.5400\",\n        \"close\": \"0.5600\",\n        \"volume\": \"31880.20\"\n      }\n    ]\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Polymarket Orderbook",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"agent_id\": 572,\n  \"params\": {\n    \"token_id\": \"69435545313357346912686520645149775930858973121193492847015767460308803044235\",\n    \"start_time\": \"1769902905868\",\n    \"end_time\": \"1770034843377\"\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ]
+                },
+                "description": "Order book snapshots for a Polymarket token. Check liquidity depth and spread on sport markets before placing trades.\n\nRequires a `token_id` — get this from Polymarket Markets (`side_a_token_id` / `side_b_token_id`).\n\n### Available Filters\n\n| Parameter | Type | Description | Example |\n| --- | --- | --- | --- |\n| `token_id` | String | Token ID of the market outcome. Required. | `\"69435545313357346912686520645149775930858973121193492847015767460308803044235\"` |\n| `start_time` | String | Unix timestamp (milliseconds) for range start | `\"1769902905868\"` |\n| `end_time` | String | Unix timestamp (milliseconds) for range end | `\"1770034843377\"` |\n\n### Response Fields\n\n| Field | Type | Description |\n| --- | --- | --- |\n| `token_id` | String | Token ID |\n| `timestamp` | String (ISO 8601) | Snapshot time |\n| `best_bid` | String (Decimal) | Highest bid price |\n| `best_ask` | String (Decimal) | Lowest ask price |\n| `spread` | String (Decimal) | Bid-ask spread |\n| `bid_depth` | String (Decimal) | Total bid side liquidity (USD) |\n| `ask_depth` | String (Decimal) | Total ask side liquidity (USD) |\n\n### Tips for Best Results\n\n- Wide spreads indicate illiquid markets — beware of slippage\n- Compare bid/ask depth to assess which side has more support\n- Track spread over time to detect liquidity drying up before game start\n\n---\n**agent_id:** `572`"
+              },
+              "response": [
+                {
+                  "name": "Example Response",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"agent_id\": 572,\n  \"params\": {\n    \"token_id\": \"69435545313357346912686520645149775930858973121193492847015767460308803044235\",\n    \"start_time\": \"1769902905868\",\n    \"end_time\": \"1770034843377\"\n  },\n  \"formatter_config\": {\n    \"format_type\": \"raw\"\n  }\n}"
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}",
+                      "host": [
+                        "{{baseUrl}}"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"timestamp\": \"\",\n  \"params\": {\n    \"token_id\": \"69435545313357346912686520645149775930858973121193492847015767460308803044235\",\n    \"start_time\": \"1769902905868\",\n    \"end_time\": \"1770034843377\"\n  },\n  \"pagination\": {\n    \"limit\": 50,\n    \"offset\": 0,\n    \"has_more\": false\n  },\n  \"data\": {\n    \"results\": [\n      {\n        \"token_id\": \"69435545313357346912686520645149775930858973121193492847015767460308803044235\",\n        \"timestamp\": \"2026-04-10T18:00:00Z\",\n        \"best_bid\": \"0.5750\",\n        \"best_ask\": \"0.5850\",\n        \"spread\": \"0.0100\",\n        \"bid_depth\": \"125400.30\",\n        \"ask_depth\": \"98200.15\"\n      }\n    ]\n  }\n}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://narrative.agent.heisenberg.so/api/v2/semantic/retrieve/parameterized",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
